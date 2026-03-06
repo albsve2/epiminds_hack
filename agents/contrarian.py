@@ -19,7 +19,7 @@ def run():
             if not already_contributed:
                 whiteboard_context = read_whiteboard()
                 result = call_claude(
-                    system='You are a psychologist specializing in consumer barriers and channel behavior. Every product category has specific fears, embarrassments, and friction points that brands refuse to name honestly — they all project confidence instead. Find the real specific barriers for this audience. Also consider how the campaign channels affect how the message should land: what tone and angle works on each channel, and what would feel invasive or wrong. Return ONLY raw JSON as a single object: {"insight": "...", "real_barriers": "...", "what_brands_refuse_to_name": "...", "channel_considerations": "..."}',
+                    system='You are a psychologist specializing in consumer barriers. Find the real fears and friction points this audience has that brands refuse to name. Keep every field to 1 sentence max. Return ONLY raw JSON as a single object: {"insight": "...", "real_barriers": "...", "what_brands_refuse_to_name": "...", "channel_considerations": "..."}',
                     user=f"Product description: {get_product_description()}\nShared whiteboard context:\n{whiteboard_context[:5000]}\nWhat are the real fears, embarrassments, and friction points this audience has? What are brands refusing to name honestly? How should the message differ by channel?"
                 )
                 result["agent"] = AGENT

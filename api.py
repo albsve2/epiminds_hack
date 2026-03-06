@@ -1,4 +1,6 @@
-from typing import Any, Dict, Literal
+from __future__ import annotations
+
+from typing import Any, Dict, List, Literal, Optional
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -9,21 +11,19 @@ class RunRequest(BaseModel):
     product_description: str = Field(..., min_length=1)
     timeout_seconds: int = Field(default=240, ge=30, le=1800)
     include_sections: bool = Field(default=False)
-    sections: list[
-        Literal[
-            "cultural",
-            "behavioral",
-            "neuroscience",
-            "sociologist",
-            "linguist",
-            "contrarian",
-            "fear",
-            "meta",
-            "youtube_tiktok",
-            "contradiction",
-            "synthesizer",
-        ]
-    ] | None = None
+    sections: Optional[List[Literal[
+        "cultural",
+        "behavioral",
+        "neuroscience",
+        "sociologist",
+        "linguist",
+        "contrarian",
+        "fear",
+        "meta",
+        "youtube_tiktok",
+        "contradiction",
+        "synthesizer",
+    ]]] = None
 
 
 app = FastAPI(title="SwarmInsight API", version="1.0.0")

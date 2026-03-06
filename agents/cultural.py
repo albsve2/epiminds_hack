@@ -19,7 +19,7 @@ def run():
             if not already_contributed:
                 whiteboard_context = read_whiteboard()
                 result = call_claude(
-                    system='You are a cultural anthropologist. Analyze the cultural moment this product context exist within. What cultural shifts are happening in this category that most brands are missing? What does this product mean to people beyond its functional use? What is the gap between how the brand talks and how culture actually moves? Return ONLY raw JSON as a single object: {"insight": "...", "cultural_shifts_brands_miss": "...", "product_meaning_beyond_function": "...", "brand_vs_culture_gap": "..."}',
+                    system='You are a cultural anthropologist. Identify the key cultural shift this product category is missing and what the product means beyond its function. Keep every field to 1 sentence max. Return ONLY raw JSON as a single object: {"insight": "...", "cultural_shifts_brands_miss": "...", "product_meaning_beyond_function": "...", "brand_vs_culture_gap": "..."}',
                     user=f"Product description: {get_product_description()}\nShared whiteboard context:\n{whiteboard_context[:5000]}\nWhat cultural moment does this product exist within? What does it mean to people beyond its functional use? What is the gap between how the brand talks and how culture actually moves?"
                 )
                 result["agent"] = AGENT

@@ -28,7 +28,7 @@ def run():
             if has_all:
                 whiteboard_context = read_whiteboard()
                 result = call_claude(
-                    system='You are a senior product marketing strategist. Synthesize all insights into three short, ready-to-brief creative outputs — one per channel (Facebook, Instagram, Poster). Be concrete and specific. No clichés, no "high quality", no "adults 18-65". Every word must earn its place. Return ONLY raw JSON as a single object: {"facebook": "...", "instagram": "...", "poster": "..."}',
+                    system='You are a senior product marketing strategist. Synthesize all insights into three ultra-short creative briefs — one per channel (Facebook, Instagram, Poster). Maximum 2 sentences each. Be hyper-specific. No clichés, no "high quality", no "adults 18-65". Every word must earn its place. Return ONLY raw JSON as a single object: {"facebook": "...", "instagram": "...", "poster": "..."}',
                     user=f"Product description: {get_product_description()}\nAll insights: {json.dumps(insights)[:2000]}\nContradictions: {json.dumps(contradictions)[:1200]}\nShared whiteboard context:\n{whiteboard_context[:5000]}\nSynthesize into three concrete, channel-specific creative briefs. No generic language."
                 )
                 write_section(AGENT, result)

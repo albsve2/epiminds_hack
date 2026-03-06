@@ -1,6 +1,6 @@
-# SwarmInsight Architecture Document
+# Chorus Architecture Document
 
-SwarmInsight is a AI multi-agent system designed to analyze a given product description through various expert personas and synthesize the findings into actionable, channel-specific creative marketing briefs.
+Chorus many voices, one campaign. Implies harmony emerging from disagreement. An AI multi-agent system designed to analyze a given product description through various expert personas and synthesize the findings into actionable, channel-specific creative marketing briefs.
 
 ## System Overview
 
