@@ -1,91 +1,91 @@
 {
   "is_running": false,
-  "started_at": 1772814835.4949188,
-  "finished_at": 1772814914.6732726,
+  "started_at": 1772815195.1593387,
+  "finished_at": 1772815243.615979,
   "agent_statuses": {
     "cultural": {
       "status": "completed",
-      "started_at": 1772814835.4955027,
-      "completed_at": 1772814904.9842267,
+      "started_at": 1772815195.159982,
+      "completed_at": 1772815231.3045917,
       "error": "",
-      "section_text": "{\n  \"insight\": \"Running shoes for jumping represent the cultural collapse of single-purpose athletics into performance theater\\u2014where the actual activity matters less than documenting vertical dominance and social proof.\",\n  \"cultural_shifts_brands_miss\": \"The shift from aspiration-through-training to aspiration-through-equipment; consumers now believe gear substitutes for discipline, making the shoe itself the status symbol rather than what you achieve wearing it.\",\n  \"product_meaning_beyond_function\": \"A jumping shoe is a rebellion against gravitational mediocrity and a wearable declaration that you refuse ordinary\\u2014it's self-optimization as fashion, where verticality becomes a metaphor for ambition.\",\n  \"brand_vs_culture_gap\": \"Brands talk about 'unlocking potential' and 'performance metrics' while culture actually craves permission to transcend limits without earning them\\u2014the gap is between meritocratic marketing and aspirational shortcuts.\",\n  \"agent\": \"cultural\"\n}"
+      "section_text": "{\n  \"insight\": \"Hats for hot days represent a cultural shift from reactive sun protection to proactive identity expression\\u2014people now choose headwear as a statement of lifestyle, values (sustainability, minimalism), and social belonging rather than mere functional necessity.\",\n  \"cultural_shifts_brands_miss\": \"The move from 'protection from sun' messaging to 'freedom and autonomy'\\u2014consumers want hats that signal they control their environment and refuse to be confined indoors during peak daylight hours.\",\n  \"product_meaning_beyond_function\": \"A hat for hot days signals access, leisure, confidence, and refusal of constraint; it's a visible declaration that the wearer owns their time and isn't bound by office culture or traditional work schedules.\",\n  \"brand_vs_culture_gap\": \"Brands focus on UV protection specs and material breathability while culture actually craves hats that enable an aspirational lifestyle narrative\\u2014the gap is between functional benefit language and emotional freedom/status signaling.\",\n  \"agent\": \"cultural\"\n}"
     },
     "behavioral": {
       "status": "completed",
-      "started_at": 1772814835.4978542,
-      "completed_at": 1772814907.6529598,
+      "started_at": 1772815195.16032,
+      "completed_at": 1772815235.6876523,
       "error": "",
-      "section_text": "{\n  \"insight\": \"Buyers claim they want performance enhancement for jumping, but primarily purchase to signal athletic identity and gain social validation in fitness communities.\",\n  \"stated_motivation\": \"I need specialized shoes with better cushioning and responsiveness for vertical jump performance.\",\n  \"real_psychological_driver\": \"Identity affirmation and social proof\\u2014wearing recognizable athletic gear validates membership in fitness/athlete communities and signals discipline to peers.\",\n  \"what_they_tell_themselves\": \"This technical shoe will measurably improve my jumping ability and prevent injuries during high-impact activities.\",\n  \"what_they_actually_do\": \"They wear them primarily in visible social settings (gym, group classes, outdoor activities) and rarely optimize actual jumping technique, often prioritizing aesthetics over measurable performance gains.\",\n  \"agent\": \"behavioral\"\n}"
+      "section_text": "{\n  \"insight\": \"Buyers claim sun protection but actually purchase hats for social identity and appearance control in public spaces.\",\n  \"stated_motivation\": \"Protect skin and stay cool on hot days.\",\n  \"real_psychological_driver\": \"Desire to look intentional, curated, and in-control of their appearance while avoiding the vulnerability of visible sweating or dishevelment.\",\n  \"what_they_tell_themselves\": \"I need this for practical sun protection and comfort.\",\n  \"what_they_actually_do\": \"They choose hats based on style/aesthetics, wear them primarily in social settings, and abandon them when alone despite identical heat and UV exposure.\",\n  \"agent\": \"behavioral\"\n}"
     },
     "neuroscience": {
       "status": "completed",
-      "started_at": 1772814835.498747,
-      "completed_at": 1772814900.7574058,
+      "started_at": 1772815195.1615517,
+      "completed_at": 1772815233.244444,
       "error": "",
-      "section_text": "{\n  \"insight\": \"Jumpers hesitate between performance anxiety (fear of injury/failure) and the desire to defy physical limitations, creating tension between safety and peak performance.\",\n  \"pre_decision_state\": \"Doubt about whether shoes will genuinely enable higher jumps or just feel like false promises, causing buyer's remorse anxiety.\",\n  \"subconscious_trigger\": \"Mastery and bodily autonomy\\u2014the primal need to exceed one's current physical boundaries and feel in control of explosive power.\",\n  \"subconscious_barrier\": \"Fear that specialized shoes won't deliver promised results, leaving the buyer feeling foolish for trusting marketing hype over physics.\",\n  \"what_brand_must_say\": \"Show real athletes achieving previously impossible heights with visible confidence in their body's responsiveness, not just shoe specs.\",\n  \"agent\": \"neuroscience\"\n}"
+      "section_text": "{\n  \"insight\": \"Consumers hesitate on hot-day hats because they fear looking unfashionable or overly cautious, despite rationally knowing sun protection matters.\",\n  \"pre_decision_state\": \"Ambivalence between desire for protection and anxiety about social perception/looking 'uncool' or 'trying too hard.'\",\n  \"subconscious_trigger\": \"Identity alignment\\u2014the hat must signal confidence, style, and belonging to an aspirational peer group, not just survival.\",\n  \"subconscious_barrier\": \"Cognitive dissonance: protecting yourself feels passive/defensive rather than active/powerful.\",\n  \"what_brand_must_say\": \"Position the hat as a style choice that signals smart confidence and control, not necessity or vulnerability.\",\n  \"agent\": \"neuroscience\"\n}"
     },
     "sociologist": {
       "status": "completed",
-      "started_at": 1772814835.4991624,
-      "completed_at": 1772814908.6418624,
+      "started_at": 1772815195.1623013,
+      "completed_at": 1772815237.5770907,
       "error": "",
-      "section_text": "{\n  \"insight\": \"The audience is constructing an identity as a high-performance athlete who demands specialized equipment for explosive, vertical movement\\u2014signaling athletic sophistication and commitment to biomechanical optimization.\",\n  \"identity_being_constructed\": \"Serious vertical athlete (basketball/volleyball player, parkour enthusiast, or plyometric trainer) who sees jumping as a measurable, trainable skill requiring specialized gear.\",\n  \"signaling_to_whom\": \"To peers in their athletic community and to themselves as someone who invests in marginal performance gains rather than generic 'running' footwear.\",\n  \"psychographic_profile\": \"High-engagement athlete seeking functional differentiation, performance metrics, and validation through specialized equipment; values specificity over versatility and belongs to communities with shared performance goals.\",\n  \"messaging_gap\": \"Most 'running shoes for jumping' messaging emphasizes cushioning/comfort (runner identity) rather than explosion, responsiveness, and power transfer (jumper identity)\\u2014creating a mismatch between the specialized product claim and generic athletic messaging.\",\n  \"agent\": \"sociologist\"\n}"
+      "section_text": "{\n  \"insight\": \"A 'hat for hot days' is functionally minimal but psychologically signals conscious lifestyle management and self-care awareness to an aspirational audience.\",\n  \"identity_being_constructed\": \"Outdoor-active, health-conscious individual who prioritizes practical comfort and sun protection as markers of intelligence and self-respect.\",\n  \"signaling_to_whom\": \"Peers in wellness/lifestyle circles and professional contexts where grooming/self-maintenance signals competence and conscientiousness.\",\n  \"psychographic_profile\": \"Urban or suburban, middle-to-upper class, environmentally/health-aware, values functionality over fashion, seeks status through restraint and practicality rather than logos.\",\n  \"messaging_gap\": \"Without specific brand positioning (luxury, eco, minimal design, technical performance), messaging likely misses whether this is premium/exclusive or accessible/everyday, leaving unclear whether the audience is signaling privilege or pragmatism.\",\n  \"agent\": \"sociologist\"\n}"
     },
     "linguist": {
       "status": "error",
       "started_at": null,
-      "completed_at": 1772814835.4998796,
+      "completed_at": 1772815195.163798,
       "error": "Agent 'linguist' is intentionally disabled via SWARM_DISABLED_AGENTS",
       "section_text": ""
     },
     "contrarian": {
       "status": "completed",
-      "started_at": 1772814835.5109704,
-      "completed_at": 1772814911.430713,
+      "started_at": 1772815195.1734142,
+      "completed_at": 1772815234.8863597,
       "error": "",
-      "section_text": "{\n  \"insight\": \"Every jumping shoe focuses on vertical explosiveness, but ignores the psychological need for permission\\u2014jumpers are afraid of looking ridiculous or failing visibly, so they need shoes that signal competence to onlookers before they even leave the ground.\",\n  \"what_every_competitor_does\": \"All competitors obsess over spring technology, energy return, and ankle support specs while marketing to athletes as if they're already confident performers.\",\n  \"industry_blind_spot\": \"The social anxiety of jumping\\u2014especially for casual/beginner jumpers\\u2014is completely unaddressed; no brand acknowledges that people hesitate to jump because they fear judgment, not because their shoes lack bounce.\",\n  \"unclaimed_territory\": \"A jumping shoe brand that sells confidence-through-design rather than performance metrics: shoes with visible architectural confidence cues, accompanied by anti-perfectionism messaging that celebrates awkward first attempts and redefines jumping as a permission-based skill, not an elite one.\",\n  \"agent\": \"contrarian\"\n}"
+      "section_text": "{\n  \"insight\": \"Everyone competes on sun protection and cooling, but nobody addresses the social anxiety of hat hair and appearance insecurity on hot days.\",\n  \"what_every_competitor_does\": \"Focus on UV protection, breathability, sweat-wicking, and comfort specs while ignoring the psychological barrier that keeps people from wearing hats in social situations.\",\n  \"industry_blind_spot\": \"The emotional resistance to wearing hats due to vanity concerns\\u2014hat hair, looking unfashionable, or feeling self-conscious\\u2014which actually prevents adoption more than any functional limitation.\",\n  \"unclaimed_territory\": \"A hat brand that leads with a confidence/appearance-first positioning: reversible or quick-change designs, built-in hair volumizers, or styling partnerships that make hat-wearing a status symbol rather than a functional necessity.\",\n  \"agent\": \"contrarian\"\n}"
     },
     "fear": {
       "status": "completed",
-      "started_at": 1772814835.511669,
-      "completed_at": 1772814906.3270102,
+      "started_at": 1772815195.1737027,
+      "completed_at": 1772815238.1769047,
       "error": "",
-      "section_text": "{\n  \"insight\": \"Jumping shoe buyers fear they'll look ridiculous mid-landing or get injured trying to achieve athletic performance they don't actually possess, creating shame around admitting their vertical limits.\",\n  \"real_barriers\": \"Ankle instability during takeoff/landing that shoes can't fix; joint pain that reveals aging; the gap between Instagram jump videos and their actual athletic ability; embarrassment about needing shoes to do something 'natural'.\",\n  \"what_brands_refuse_to_name\": \"Most people's knees and ankles aren't built for explosive jumping regardless of footwear; the shoes won't make you athletic if you're sedentary; injury risk increases if you have poor form or weak stabilizer muscles; you might just be too old or out of shape for this.\",\n  \"channel_considerations\": \"Meta/Instagram needs to show real people with visible struggle/sweat (not perfect athletes) to reduce shame; TikTok should lean into fail-forward humor and recovery stories; YouTube needs honest injury-prevention education and form checks before the sale pitch; avoid all 'transform your jump' language that implies the shoe does the work.\",\n  \"agent\": \"fear\"\n}"
+      "section_text": "{\n  \"insight\": \"People buying hats for hot days aren't actually scared of sun damage\\u2014they're terrified of looking ridiculous, sweaty, or like they're 'trying too hard' to protect themselves.\",\n  \"real_barriers\": \"Hat hair, looking dorky or old, sweat stains visible on forehead, tan lines making them look ridiculous, admitting they can't just 'tough it out', expense when they already own baseball caps.\",\n  \"what_brands_refuse_to_name\": \"Hats feel feminine or elderly to men; women worry they'll destroy their blow-out and make their face look fat; everyone fears being the only person at the beach or park actually wearing real sun protection because it signals vanity or hypochondria.\",\n  \"channel_considerations\": \"TikTok/YouTube: Show real people looking hot AND protected (remove the 'sun-safety Karen' stereotype); Meta: Use testimonials from attractive, confident people casually wearing hats (normalize it as style, not paranoia); Pinterest: Frame as fashion + function, not medical necessity.\",\n  \"agent\": \"fear\"\n}"
     },
     "meta": {
-      "status": "completed",
-      "started_at": 1772814835.512209,
-      "completed_at": 1772814908.9904666,
-      "error": "",
-      "section_text": "{\n  \"insight\": \"Running shoes for jumping require demonstrating explosive performance and vertical gain\\u2014target athletes seeking competitive advantage across both platforms with platform-specific social proof.\",\n  \"facebook_strategy\": \"Use carousel ads showcasing before/after jump height comparisons with testimonials from basketball players and track athletes; target 18-45 year-old fitness enthusiasts, sports buyers, and gym members with lookalike audiences from athletic brands.\",\n  \"instagram_strategy\": \"Lead with short-form Reels of athletes mid-jump with slow-motion impact moments and captions highlighting spring technology; target fitness influencer followers, basketball/volleyball communities, and gym lifestyle accounts aged 16-35.\",\n  \"format_recommendation\": \"Reels/Stories for Instagram (vertical, dynamic, 9-15 sec) and video carousel for Facebook (multiple angles, testimonials, 6-8 cards); both formats should open with the jump moment, not the shoe.\",\n  \"targeting_angle\": \"Reach aspiring and competitive jumpers via sports interest stacking (basketball + volleyball + track) and engagement with athletic performance content rather than general 'runners.'\",\n  \"agent\": \"meta\"\n}"
+      "status": "error",
+      "started_at": null,
+      "completed_at": 1772815195.1738393,
+      "error": "Agent 'meta' is intentionally disabled via SWARM_DISABLED_AGENTS",
+      "section_text": ""
     },
     "youtube_tiktok": {
       "status": "completed",
-      "started_at": 1772814835.5131426,
-      "completed_at": 1772814904.2697492,
+      "started_at": 1772815195.1791923,
+      "completed_at": 1772815230.5597055,
       "error": "",
-      "section_text": "{\n  \"hook\": \"Watch me jump 2 feet higher in these shoes\\u2014no cap.\",\n  \"format\": \"Before/after split-screen with side-by-side jump height comparison, slow-motion on peak height.\",\n  \"content_angle\": \"Performance proof through immediate visual results that make viewers want to test their own jump height, tapping into the trending 'can you beat this' competitive energy.\",\n  \"agent\": \"youtube_tiktok\"\n}"
+      "section_text": "{\n  \"hook\": \"POV: You just realized your hat is ruining your summer look\\u2014here's what actually works.\",\n  \"format\": \"Before/after split-screen with quick cuts showing uncomfortable vs. comfortable hat wearing, ending with product reveal and styling transition.\",\n  \"content_angle\": \"Position as the 'barely there' hat that solves heat without the bulky aesthetic\\u2014lead with relatable sweat/discomfort moment, then show the lifestyle upgrade angle (travel, beach, outdoor activities looking effortless).\",\n  \"agent\": \"youtube_tiktok\"\n}"
     },
     "video_script": {
       "status": "completed",
-      "started_at": 1772814835.5156856,
-      "completed_at": 1772814909.48112,
+      "started_at": 1772815195.1795847,
+      "completed_at": 1772815234.418454,
       "error": "",
-      "section_text": "You're leaving inches on the court. Every jump feels short. Every dunk attempt falls flat. Your feet need what your game deserves. Introducing AeroJump\u2014the running shoes engineered specifically for vertical power. Advanced spring technology propels you higher with every stride. Responsive cushioning absorbs impact so you can train harder, jump higher, perform longer. Athletes are already jumping three to five inches higher. Feel the difference on day one. AeroJump. Reach what you thought was impossible. Get yours at AeroJumpShoes.com today. Your next PR is waiting."
+      "section_text": "Scorching heat. Burning scalp. Ruined outdoor plans.\n\nYou're trying to enjoy your day, but the sun has other ideas. Squinting. Sweating. That pounding headache from UV exposure.\n\nSound familiar?\n\nIntroducing the CoolShade Hat\u2014engineered for extreme heat. Our advanced moisture-wicking fabric keeps you dry while the wide brim blocks 99% of harmful UV rays. Lightweight, breathable, and designed so you actually want to wear it.\n\nThousands of customers are already reclaiming their summers. Hikers. Beach lovers. Athletes. People who refuse to hide indoors when the weather turns hot.\n\nOne hat. Complete protection. All day comfort.\n\nThis summer, don't just survive the heat\u2014dominate it.\n\nCoolShade Hat. Order now and get free shipping. Your head will thank you."
     },
     "contradiction": {
       "status": "completed",
-      "started_at": 1772814835.5160828,
-      "completed_at": 1772814911.186871,
+      "started_at": 1772815195.179815,
+      "completed_at": 1772815241.1423872,
       "error": "",
-      "section_text": "{\n  \"contradiction\": \"Cultural agent sees shoes as status theater where gear substitutes for discipline, while neuroscience agent insists buyers need genuine performance confidence to overcome fear of failure\\u2014one frames the shoe as aspirational shortcut, the other as legitimate anxiety-reducer.\",\n  \"agent_a\": \"Cultural\",\n  \"perspective_a\": \"Shoes are performance theater; consumers buy permission to transcend limits without earning them, making the gear itself the status symbol rather than actual vertical achievement.\",\n  \"agent_b\": \"Neuroscience\",\n  \"perspective_b\": \"Buyers are trapped between performance anxiety and mastery desire; they need real confidence in bodily responsiveness and fear that shoes won't deliver, creating genuine doubt that messaging must resolve.\",\n  \"tension\": \"If shoes are just aspirational shortcuts (cultural view), why do buyers experience real performance anxiety about whether they'll actually work (neuroscience view)? The contradiction reveals that buyers simultaneously want shortcuts AND believe in genuine physics.\",\n  \"creative_opportunity\": \"Market the shoe as a 'confidence technology' that removes safety anxiety\\u2014not by promising unearned vertical gains, but by guaranteeing the psychological permission to attempt harder jumps without fear of ankle collapse or injury, making the shortcut feel legitimate because it genuinely reduces the barrier (fear) that prevents training, not discipline itself.\"\n}"
+      "section_text": "{\n  \"contradiction\": \"Cultural agent claims hats signal freedom and refusal of constraint, but behavioral agent reveals people only wear them in social settings to control appearance\\u2014exposing that the 'freedom' narrative masks anxiety-driven conformity.\",\n  \"agent_a\": \"cultural\",\n  \"perspective_a\": \"Hats for hot days represent autonomy and freedom\\u2014a visible declaration that the wearer owns their time and refuses office-culture confinement.\",\n  \"agent_b\": \"behavioral\",\n  \"perspective_b\": \"Buyers abandon hats when alone despite identical heat/UV exposure, revealing they're actually driven by fear of social judgment and desire to appear curated, not by any genuine autonomy.\",\n  \"tension\": \"Is the hat a symbol of freedom or a tool of self-surveillance? The wearer believes they're declaring independence but is actually performing for invisible audiences.\",\n  \"creative_opportunity\": \"Position the hat as 'permission to be seen'\\u2014not freedom from constraint but freedom *within* social visibility; lean into the paradox by marketing it as the confident choice for people aware they're being watched and choosing to show up anyway, fully intentional.\"\n}"
     },
     "synthesizer": {
       "status": "completed",
-      "started_at": 1772814835.5164359,
-      "completed_at": 1772814914.670965,
+      "started_at": 1772815195.1807215,
+      "completed_at": 1772815243.6146808,
       "error": "",
-      "section_text": "{\n  \"facebook\": \"Your gym sees you hesitate before the jump\\u2014we built shoes that transfer doubt into takeoff, so your body moves before your brain catches up with fear.\",\n  \"instagram\": \"Verticality isn't a metric; it's a refusal. Post-gravity dominance starts with shoes engineered for the explosive second your peers are still deciding whether to try.\",\n  \"poster\": \"EXPLOSIVE POWER TRANSFERS HERE. Shoes built for jumpers who measure ambition in inches, not intentions.\"\n}"
+      "section_text": "{\n  \"facebook\": \"Stop choosing between looking put-together and staying cool\\u2014this hat keeps your appearance intentional during peak daylight, no hat hair anxiety or dishevelment visible to anyone watching. It's the confident move for people who refuse to hide indoors when the sun's out.\",\n  \"instagram\": \"You wear it in public because it signals you've got control over how you show up; the fact that it protects you is almost beside the point. Permission to be fully seen, fully intentional.\",\n  \"poster\": \"Wear it where people see you. That's the whole point.\"\n}"
     }
   }
 }
