@@ -9,8 +9,8 @@ type AppState = "onboarding" | "loading" | "results";
 
 type CampaignRunResponse = {
   product_description: string;
-  synthesis: string;
-  sections?: Record<string, string>;
+  synthesis: unknown;
+  sections?: Record<string, unknown>;
 };
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000";

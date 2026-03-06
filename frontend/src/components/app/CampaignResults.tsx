@@ -8,8 +8,8 @@ const cardColors = [
 ];
 
 type CampaignResponse = {
-  synthesis: string;
-  sections?: Record<string, string>;
+  synthesis: unknown;
+  sections?: Record<string, unknown>;
 };
 
 const sectionLabelMap: Record<string, string> = {
@@ -23,6 +23,21 @@ const formatSectionTitle = (key: string) => {
     .split("_")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
+};
+
+const toDisplayText = (value: unknown) => {
+  if (value === null || value === undefined) return "";
+  if (typeof value === "string") return value;
+
+  if (typeof value === "object") {
+    try {
+      return JSON.stringify(value, null, 2);
+    } catch {
+      return "[Unrenderable data]";
+    }
+  }
+
+  return String(value);
 };
 
 const InsightCard = ({
@@ -46,7 +61,11 @@ const InsightCard = ({
 );
 
 const CampaignResults = ({ idea, result }: { idea: string; result: CampaignResponse | null }) => {
-  const sectionEntries = Object.entries(result?.sections ?? {}).filter(([, value]) => value?.trim());
+  const sectionEntries = Object.entries(result?.sections ?? {}).filter(([, value]) =>
+    Boolean(toDisplayText(value).trim()),
+  );
+
+  const synthesisText = toDisplayText(result?.synthesis).trim();
 
   return (
     <div className="space-y-8">
@@ -72,7 +91,7 @@ const CampaignResults = ({ idea, result }: { idea: string; result: CampaignRespo
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <InsightCard
               title="Synthesis"
-              content={result.synthesis || "No synthesis returned."}
+              content={synthesisText || "No synthesis returned."}
               colorClass={cardColors[0]}
             />
 
@@ -80,7 +99,7 @@ const CampaignResults = ({ idea, result }: { idea: string; result: CampaignRespo
               <InsightCard
                 key={key}
                 title={formatSectionTitle(key)}
-                content={value}
+                content={toDisplayText(value)}
                 colorClass={cardColors[(index + 1) % cardColors.length]}
               />
             ))}
