@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 33% 96%;
+    --foreground: 30 10% 15%;
+
+    --card: 36 33% 97%;
+    --card-foreground: 30 10% 15%;
+
+    --popover: 36 33% 97%;
+    --popover-foreground: 30 10% 15%;
+
+    --primary: 30 10% 15%;
+    --primary-foreground: 36 33% 96%;
+
+    --secondary: 36 20% 90%;
+    --secondary-foreground: 30 10% 25%;
+
+    --muted: 36 15% 92%;
+    --muted-foreground: 30 5% 50%;
+
+    --accent: 36 20% 90%;
+    --accent-foreground: 30 10% 15%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 36 33% 96%;
+
+    --border: 30 15% 88%;
+    --input: 30 15% 88%;
+    --ring: 30 10% 15%;
+
+    --radius: 0.75rem;
+
+    /* Post-it colors */
+    --postit-coral: 12 76% 82%;
+    --postit-sage: 140 25% 78%;
+    --postit-blue: 210 45% 80%;
+    --postit-yellow: 45 80% 82%;
+    --postit-lavender: 270 35% 85%;
+
+    --canvas: 38 40% 95%;
+
+    --sidebar-background: 36 33% 97%;
+    --sidebar-foreground: 30 10% 25%;
+    --sidebar-primary: 30 10% 15%;
+    --sidebar-primary-foreground: 36 33% 96%;
+    --sidebar-accent: 36 20% 92%;
+    --sidebar-accent-foreground: 30 10% 15%;
+    --sidebar-border: 30 15% 88%;
+    --sidebar-ring: 30 10% 15%;
+  }
+
+  .dark {
+    --background: 30 10% 8%;
+    --foreground: 36 33% 96%;
+    --card: 30 10% 10%;
+    --card-foreground: 36 33% 96%;
+    --popover: 30 10% 10%;
+    --popover-foreground: 36 33% 96%;
+    --primary: 36 33% 96%;
+    --primary-foreground: 30 10% 8%;
+    --secondary: 30 10% 16%;
+    --secondary-foreground: 36 33% 96%;
+    --muted: 30 10% 16%;
+    --muted-foreground: 30 10% 60%;
+    --accent: 30 10% 16%;
+    --accent-foreground: 36 33% 96%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 36 33% 96%;
+    --border: 30 10% 18%;
+    --input: 30 10% 18%;
+    --ring: 36 33% 80%;
+    --sidebar-background: 30 10% 10%;
+    --sidebar-foreground: 36 33% 90%;
+    --sidebar-primary: 36 33% 96%;
+    --sidebar-primary-foreground: 30 10% 8%;
+    --sidebar-accent: 30 10% 14%;
+    --sidebar-accent-foreground: 36 33% 90%;
+    --sidebar-border: 30 10% 18%;
+    --sidebar-ring: 36 33% 80%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'DM Sans', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+/* Post-it animations */
+@keyframes fly-in-left {
+  0% { opacity: 0; transform: translateX(-120px) translateY(40px) rotate(-15deg) scale(0.8); }
+  70% { opacity: 1; transform: translateX(10px) translateY(-5px) rotate(2deg) scale(1.02); }
+  100% { opacity: 1; transform: translateX(0) translateY(0) rotate(0deg) scale(1); }
+}
+@keyframes fly-in-right {
+  0% { opacity: 0; transform: translateX(120px) translateY(40px) rotate(15deg) scale(0.8); }
+  70% { opacity: 1; transform: translateX(-10px) translateY(-5px) rotate(-2deg) scale(1.02); }
+  100% { opacity: 1; transform: translateX(0) translateY(0) rotate(0deg) scale(1); }
+}
+@keyframes fly-in-top {
+  0% { opacity: 0; transform: translateY(-100px) rotate(-10deg) scale(0.8); }
+  70% { opacity: 1; transform: translateY(8px) rotate(1deg) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+}
+@keyframes fly-in-bottom {
+  0% { opacity: 0; transform: translateY(100px) rotate(10deg) scale(0.8); }
+  70% { opacity: 1; transform: translateY(-8px) rotate(-1deg) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+}
+@keyframes fly-in-diagonal {
+  0% { opacity: 0; transform: translateX(80px) translateY(-80px) rotate(20deg) scale(0.8); }
+  70% { opacity: 1; transform: translateX(-5px) translateY(5px) rotate(-2deg) scale(1.02); }
+  100% { opacity: 1; transform: translateX(0) translateY(0) rotate(0deg) scale(1); }
+}
+
+@keyframes morph-to-card {
+  0% { border-radius: 4px; box-shadow: 2px 2px 6px rgba(0,0,0,0.1); }
+  100% { border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+}
+
+@keyframes pulse-nudge {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+/* Teddy bear push-up animation */
+@keyframes pushup {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(8px) rotate(2deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(8px) rotate(-2deg); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.95); }
+}
