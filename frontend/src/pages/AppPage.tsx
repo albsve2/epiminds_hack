@@ -3,9 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import TeddyBearLoader from "@/components/app/TeddyBearLoader";
 import CampaignResults from "@/components/app/CampaignResults";
-import { useNavigate } from "react-router-dom";
-
-type AppState = "onboarding" | "loading" | "results";
+import { useNavigate, useLocation } from "react-router-dom"; type AppState = "onboarding" | "loading" | "results";
 
 type CampaignRunResponse = {
   product_description: string;
@@ -38,8 +36,9 @@ type RunStatusState = {
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000";
 
 const AppPage = () => {
+  const location = useLocation();
   const [state, setState] = useState<AppState>("onboarding");
-  const [idea, setIdea] = useState("");
+  const [idea, setIdea] = useState(location.state?.idea || "");
   const [submittedIdea, setSubmittedIdea] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [campaignResult, setCampaignResult] = useState<CampaignRunResponse | null>(null);
@@ -86,8 +85,18 @@ const AppPage = () => {
     };
   }, [state]);
 
-  const handleSubmit = async () => {
-    const trimmedIdea = idea.trim();
+  useEffect(() => {
+    if (location.state && location.state.autoSubmit && location.state.idea) {
+      // Clear the state so it doesn't run again on page reload
+      window.history.replaceState({}, document.title);
+      handleSubmit(location.state.idea);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleSubmit = async (overrideIdea?: string) => {
+    const textToSubmit = typeof overrideIdea === 'string' ? overrideIdea : idea;
+    const trimmedIdea = textToSubmit.trim();
     if (!trimmedIdea) return;
 
     setErrorMessage("");
