@@ -6,19 +6,22 @@ AGENT = "cultural"
 SLEEP = 6
 
 def run():
-    print(f"🚀 [{AGENT}] started")
+    print(f"[{AGENT}] started")
     while not is_done() and is_alive(AGENT):
         try:
             state = get_state()
             already_contributed = any(i["agent"] == AGENT for i in state["insights"])
             if not already_contributed:
+                c = state["campaign"]
+                prev = c.get("previous_campaigns", "")
+                prev_context = f"\nPrevious campaigns for context:\n{prev[:600]}" if prev else ""
                 result = call_claude(
-                    system='You are a cultural anthropologist specializing in fitness culture. Running has undergone a massive cultural shift — it is no longer about performance, PRs, or race times. It has become the dominant secular ritual for mental health, solitude, and identity reclamation. Brands still speak the language of speed and achievement while culture has moved entirely to therapy and survival. Analyze this shift. Return ONLY raw JSON as a single object: {"insight": "...", "cultural_truth": "...", "what_brand_misses": "..."}',
-                    user=f"Campaign: {json.dumps(state['campaign'])}\nRunning is now a mental health ritual, not a performance sport. What does this cultural shift mean for a running shoe brand trying to reach non-runners? What is the brand missing about this moment?"
+                    system='You are a cultural anthropologist. Analyze the cultural moment this product and campaign goal exist within. What cultural shifts are happening in this category that most brands are missing? What does this product mean to people beyond its functional use? What is the gap between how the brand talks and how culture actually moves? Return ONLY raw JSON as a single object: {"insight": "...", "cultural_truth": "...", "what_brand_misses": "..."}',
+                    user=f"Product: {c['product']}\nGoal: {c['goal']}\nMarket: {c['market']}\nCompetitors: {', '.join(c.get('competitors', []))}\nCustomer insight: {c.get('customer_insight', 'none')}{prev_context}\n\nWhat is the cultural truth this brand needs to understand right now?"
                 )
                 result["agent"] = AGENT
                 append_to("insights", result)
-                print(f"\n🌍 [{AGENT}] {result['insight'][:80]}...")
+                print(f"[{AGENT}] {result['insight'][:80]}...")
         except Exception as e:
             print(f"[{AGENT} error] {e}")
         time.sleep(SLEEP)

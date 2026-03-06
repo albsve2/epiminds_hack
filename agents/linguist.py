@@ -6,19 +6,22 @@ AGENT = "linguist"
 SLEEP = 10
 
 def run():
-    print(f"🚀 [{AGENT}] started")
+    print(f"[{AGENT}] started")
     while not is_done() and is_alive(AGENT):
         try:
             state = get_state()
             already_contributed = any(i["agent"] == AGENT for i in state["insights"])
             if not already_contributed:
+                c = state["campaign"]
+                brand_voice = c.get("brand_voice", "")
+                voice_context = f"\nCurrent brand voice: {brand_voice}" if brand_voice else ""
                 result = call_claude(
-                    system='You are a linguist and language strategist. Running shoe brands speak in the language of performance: "support", "cushioning", "responsiveness", "carbon plate", "race-day ready". But non-runners describe what they actually want from running in completely different terms: "makes me want to go outside", "feels like I could actually do it", "doesn\'t feel like exercise", "I don\'t dread putting them on". This vocabulary gap is the entire communication failure. Be specific and concrete — give real example phrases from each side. Return ONLY raw JSON as a single object: {"insight": "...", "brand_vocabulary": "...", "customer_vocabulary": "...", "the_gap": "..."}',
-                    user=f"Campaign: {json.dumps(state['campaign'])}\nWhat exact words does the running shoe industry use vs what words do non-runners actually use when they talk about wanting to run? Find the specific vocabulary that would make a non-runner feel seen."
+                    system='You are a linguist and language strategist. Every category has an industry vocabulary that brands use — and a completely different vocabulary that customers actually use. Find the vocabulary gap for this product. Also identify specific phrases the brand must never say (what NOT to say) because they signal inauthenticity, sound like every other brand, or alienate the target customer. Give concrete example phrases from both sides. Return ONLY raw JSON as a single object: {"insight": "...", "brand_vocabulary": "...", "customer_vocabulary": "...", "what_not_to_say": "...", "the_gap": "..."}',
+                    user=f"Product: {c['product']}\nGoal: {c['goal']}\nMarket: {c['market']}\nChannels: {', '.join(c.get('channels', []))}{voice_context}\n\nWhat words does this industry use? What words does the actual customer use? What should this brand never say, and why?"
                 )
                 result["agent"] = AGENT
                 append_to("insights", result)
-                print(f"\n🔤 [{AGENT}] {result['insight'][:80]}...")
+                print(f"[{AGENT}] {result['insight'][:80]}...")
         except Exception as e:
             print(f"[{AGENT} error] {e}")
         time.sleep(SLEEP)

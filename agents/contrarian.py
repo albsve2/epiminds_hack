@@ -6,19 +6,21 @@ AGENT = "contrarian"
 SLEEP = 11
 
 def run():
-    print(f"🚀 [{AGENT}] started")
+    print(f"[{AGENT}] started")
     while not is_done() and is_alive(AGENT):
         try:
             state = get_state()
             already_contributed = any(i["agent"] == AGENT for i in state["insights"])
             if not already_contributed:
+                c = state["campaign"]
+                competitors = ', '.join(c.get('competitors', [])) or 'major competitors in the space'
                 result = call_claude(
-                    system='You are a contrarian brand strategist. Nike, Adidas, and HOKA are all making the same fundamental mistake simultaneously — and they are all making it in different ways, which makes it invisible to them. Nike sells aspiration and makes non-runners feel inadequate. Adidas sells culture and makes non-runners feel uncool. HOKA sells comfort but has become a signal of giving up on performance. All three are optimizing for existing runners while the massive non-runner market goes untouched. Find the industry-wide blind spot and what nobody is doing. Return ONLY raw JSON as a single object: {"insight": "...", "why_current_approach_fails": "...", "industry_wide_mistake": "...", "what_nobody_is_doing": "..."}',
-                    user=f"Campaign: {json.dumps(state['campaign'])}\nWhy are Nike, Adidas, and HOKA all getting it wrong simultaneously for non-runners? What is the fatal industry-wide assumption? What is the white space nobody is claiming?"
+                    system='You are a contrarian brand strategist. Your job is to find what every competitor is doing simultaneously — which makes it invisible to them — and what unclaimed territory exists. Analyze each competitor\'s emotional positioning and messaging approach. Find the industry-wide blind spot: the one thing every brand in this category assumes is true but isn\'t. Then identify the white space no competitor is claiming. Return ONLY raw JSON as a single object: {"insight": "...", "what_each_competitor_owns": "...", "industry_wide_mistake": "...", "what_nobody_is_doing": "...", "unclaimed_territory": "..."}',
+                    user=f"Product: {c['product']}\nGoal: {c['goal']}\nMarket: {c['market']}\nCompetitors: {competitors}\n\nWhat is every competitor doing at once that creates a collective blind spot? What emotional territory is completely unclaimed?"
                 )
                 result["agent"] = AGENT
                 append_to("insights", result)
-                print(f"\n😈 [{AGENT}] {result['insight'][:80]}...")
+                print(f"[{AGENT}] {result['insight'][:80]}...")
         except Exception as e:
             print(f"[{AGENT} error] {e}")
         time.sleep(SLEEP)

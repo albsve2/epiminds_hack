@@ -5,13 +5,7 @@ r = redis.Redis(host="localhost", port=6379, decode_responses=True)
 lock = Lock()
 
 INITIAL_STATE = {
-    "campaign": {
-        "brand": "Running Shoe Brand (challenger, not Nike/Adidas/HOKA)",
-        "problem": "People aged 25-40 own running shoes but don't run. They intend to start but never do.",
-        "current_approach": "Performance features, speed stats, elite athlete endorsements",
-        "goal": "Get non-runners to take their first run and associate the brand with that moment",
-        "channels": "Instagram, TikTok, YouTube"
-    },
+    "campaign": {},
     "insights": [],
     "contradictions": [],
     "synthesis": None,
@@ -23,13 +17,16 @@ INITIAL_STATE = {
         "linguist":     {"alive": True},
         "contrarian":   {"alive": True},
         "fear":         {"alive": True},
+        "contradiction":{"alive": True},
         "synthesizer":  {"alive": True}
     }
 }
 
-def init_blackboard():
-    r.set("blackboard", json.dumps(INITIAL_STATE))
-    print("✅ Blackboard initialized in Redis")
+def init_blackboard(campaign: dict):
+    state = {**INITIAL_STATE, "campaign": campaign, "insights": [], "contradictions": [], "synthesis": None}
+    state["agent_status"] = {k: {"alive": True} for k in INITIAL_STATE["agent_status"]}
+    r.set("blackboard", json.dumps(state))
+    print("Blackboard initialized in Redis")
 
 def get_state():
     with lock:
@@ -60,7 +57,7 @@ def kill_agent(agent_name):
         state = json.loads(raw)
         state["agent_status"][agent_name]["alive"] = False
         r.set("blackboard", json.dumps(state))
-    print(f"💀 Agent '{agent_name}' killed")
+    print(f"Agent '{agent_name}' killed")
 
 def is_alive(agent_name):
     state = get_state()
