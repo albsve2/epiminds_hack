@@ -1,4 +1,4 @@
-# Waddle (epiminds_hack)
+# Waddle (multi agentic marketing app)
 
 Waddle is a campaign idea generator powered by multiple AI personas.
 You give it a product or campaign brief, and it returns a synthesized output you can use as a creative starting point.
@@ -81,13 +81,13 @@ cd frontend && VITE_API_BASE_URL=http://localhost:9000 npm run dev
 Build image:
 
 ```bash
-docker build -t epiminds-hack -f dockerfile .
+docker build -t multi-agentic-marketing -f dockerfile .
 ```
 
 Run container (API + frontend dev server):
 
 ```bash
-docker run --rm -p 8000:8000 -p 5173:5173 --env-file .env epiminds-hack
+docker run --rm -p 8000:8000 -p 5173:5173 --env-file .env multi-agentic-marketing
 ```
 
 ## API Overview
