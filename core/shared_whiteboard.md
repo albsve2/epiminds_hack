@@ -57,6 +57,12 @@
 
 ---
 
+# 1-Minute Video Script
+<!-- START_AGENT_VIDEO_SCRIPT_INSIGHTS -->
+<!-- END_AGENT_VIDEO_SCRIPT_INSIGHTS -->
+
+---
+
 # Contradiction Insights
 
 <!-- START_AGENT_CONTRADICTION_INSIGHTS -->

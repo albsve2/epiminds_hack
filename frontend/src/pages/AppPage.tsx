@@ -24,6 +24,7 @@ type RunStatusResponse = {
       started_at: number | null;
       completed_at: number | null;
       error: string;
+      section_text: string;
     }
   >;
 };

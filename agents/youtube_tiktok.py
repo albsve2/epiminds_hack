@@ -19,8 +19,8 @@ def run():
             if not already_contributed:
                 whiteboard_context = read_whiteboard()
                 result = call_claude(
-                    system='You are a YouTube and TikTok content strategist. Give the specific hook, format, and angle that would work on each platform for this product. Keep every field to 1 sentence max. Return ONLY raw JSON as a single object: {"insight": "...", "tiktok_strategy": "...", "youtube_strategy": "...", "hook_recommendation": "...", "content_angle": "..."}',
-                    user=f"Product description: {get_product_description()}\nShared whiteboard context:\n{whiteboard_context[:5000]}\nWhat is the optimal YouTube and TikTok strategy for this product context? Be specific about hooks, formats, and what makes content native to each platform."
+                    system='You are a YouTube Shorts, Instagram Reels and TikTok content strategist. Give the specific hook, format, and angle that would work for this type of short vertical video. Keep every field to 1 sentence max. Return ONLY raw JSON as a single object: {"hook": "...", "format": "...", "content_angle": "..."}',
+                    user=f"Product description: {get_product_description()}\nShared whiteboard context:\n{whiteboard_context[:5000]}\nWhat is the optimal YouTube Shorts, Instagram Reels and TikTok strategy for this product context? Be specific about hooks, formats, and what makes content native to short vertical video type."
                 )
                 result["agent"] = AGENT
                 write_section(AGENT, result)

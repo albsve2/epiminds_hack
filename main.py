@@ -4,9 +4,11 @@ sys.path.insert(0, os.path.dirname(__file__))
 import json
 import threading, time
 from shared_whiteboard import (
+    INSIGHT_AGENTS,
     get_contradictions,
     get_insights,
     get_product_description,
+    get_section,
     get_sections,
     get_synthesis,
     finish_whiteboard_run_copy,
@@ -27,6 +29,7 @@ from agents.competitor import run as contrarian_run
 from agents.contrarian import run as fear_run
 from agents.meta import run as meta_run
 from agents.youtube_tiktok import run as youtube_tiktok_run
+from agents.video_script import run as video_script_run
 from agents.contradiction import run as contradiction_run
 from agents.synthesizer import run as synthesizer_run
 
@@ -34,6 +37,19 @@ from agents.synthesizer import run as synthesizer_run
 _RUN_LOCK = threading.Lock()
 _STATUS_LOCK = threading.RLock()
 _STATUS_FILE = os.path.join(os.path.dirname(__file__), "core", "run_status.json")
+
+
+def _parse_disabled_agents():
+    # Keep linguist disabled by default for resilience demos; override with SWARM_DISABLED_AGENTS.
+    raw = os.getenv("SWARM_DISABLED_AGENTS", "linguist")
+    return {
+        name.strip().lower()
+        for name in raw.split(",")
+        if name and name.strip()
+    }
+
+
+DISABLED_AGENTS = _parse_disabled_agents()
 
 AGENT_ORDER = [
     "cultural",
@@ -45,6 +61,7 @@ AGENT_ORDER = [
     "fear",
     "meta",
     "youtube_tiktok",
+    "video_script",
     "contradiction",
     "synthesizer",
 ]
@@ -57,6 +74,7 @@ def _blank_agent_statuses():
             "started_at": None,
             "completed_at": None,
             "error": "",
+            "section_text": "",
         }
         for name in AGENT_ORDER
     }
@@ -100,6 +118,7 @@ def _set_run_started(now):
                 "started_at": None,
                 "completed_at": None,
                 "error": "",
+                "section_text": "",
             }
             for name in AGENT_ORDER
         }
@@ -127,6 +146,7 @@ def _set_agent_completed(agent_name, now):
         agent = _RUN_STATUS["agent_statuses"][agent_name]
         agent["status"] = "completed"
         agent["completed_at"] = now
+        agent["section_text"] = get_section(agent_name)
         _persist_run_status_locked()
 
 
@@ -156,6 +176,7 @@ def get_run_status_snapshot():
         }
 
 def monitor():
+    expected_insights = len(INSIGHT_AGENTS)
     while not is_done():
         time.sleep(5)
         insights = get_insights()
@@ -164,7 +185,7 @@ def monitor():
         product_description = get_product_description()
         print(f"\n{'='*50}")
         print(f"  Product       : {product_description[:80]}")
-        print(f"  Insights      : {len(insights)}/9")
+        print(f"  Insights      : {len(insights)}/{expected_insights}")
         print(f"  Contradictions: {len(contradictions)}")
         print(f"  Synthesis     : {'YES ✨' if synthesis else 'thinking...'}")
         print(f"{'='*50}")
@@ -219,9 +240,13 @@ def run_swarm(product_description=None, timeout_seconds=240):
                 ("fear", fear_run),
                 ("meta", meta_run),
                 ("youtube_tiktok", youtube_tiktok_run),
+                ("video_script", video_script_run),
                 ("contradiction", contradiction_run),
                 ("synthesizer", synthesizer_run),
             ]
+
+            if "synthesizer" in DISABLED_AGENTS:
+                raise ValueError("synthesizer cannot be disabled because runs complete when it writes output")
 
             threads = []
 
@@ -236,6 +261,13 @@ def run_swarm(product_description=None, timeout_seconds=240):
                     raise
 
             for agent_name, fn in agents:
+                if agent_name in DISABLED_AGENTS:
+                    _set_agent_error(
+                        agent_name,
+                        time.time(),
+                        f"Agent '{agent_name}' is intentionally disabled via SWARM_DISABLED_AGENTS",
+                    )
+                    continue
                 t = threading.Thread(target=run_agent, args=(agent_name, fn), daemon=True)
                 t.start()
                 threads.append(t)

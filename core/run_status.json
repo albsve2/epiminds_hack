@@ -1,73 +1,91 @@
 {
   "is_running": false,
-  "started_at": 1772812554.3368087,
-  "finished_at": 1772812602.667902,
+  "started_at": 1772814835.4949188,
+  "finished_at": 1772814914.6732726,
   "agent_statuses": {
     "cultural": {
       "status": "completed",
-      "started_at": 1772812554.3385558,
-      "completed_at": 1772812590.4005094,
-      "error": ""
+      "started_at": 1772814835.4955027,
+      "completed_at": 1772814904.9842267,
+      "error": "",
+      "section_text": "{\n  \"insight\": \"Running shoes for jumping represent the cultural collapse of single-purpose athletics into performance theater\\u2014where the actual activity matters less than documenting vertical dominance and social proof.\",\n  \"cultural_shifts_brands_miss\": \"The shift from aspiration-through-training to aspiration-through-equipment; consumers now believe gear substitutes for discipline, making the shoe itself the status symbol rather than what you achieve wearing it.\",\n  \"product_meaning_beyond_function\": \"A jumping shoe is a rebellion against gravitational mediocrity and a wearable declaration that you refuse ordinary\\u2014it's self-optimization as fashion, where verticality becomes a metaphor for ambition.\",\n  \"brand_vs_culture_gap\": \"Brands talk about 'unlocking potential' and 'performance metrics' while culture actually craves permission to transcend limits without earning them\\u2014the gap is between meritocratic marketing and aspirational shortcuts.\",\n  \"agent\": \"cultural\"\n}"
     },
     "behavioral": {
       "status": "completed",
-      "started_at": 1772812554.3387563,
-      "completed_at": 1772812595.4676077,
-      "error": ""
+      "started_at": 1772814835.4978542,
+      "completed_at": 1772814907.6529598,
+      "error": "",
+      "section_text": "{\n  \"insight\": \"Buyers claim they want performance enhancement for jumping, but primarily purchase to signal athletic identity and gain social validation in fitness communities.\",\n  \"stated_motivation\": \"I need specialized shoes with better cushioning and responsiveness for vertical jump performance.\",\n  \"real_psychological_driver\": \"Identity affirmation and social proof\\u2014wearing recognizable athletic gear validates membership in fitness/athlete communities and signals discipline to peers.\",\n  \"what_they_tell_themselves\": \"This technical shoe will measurably improve my jumping ability and prevent injuries during high-impact activities.\",\n  \"what_they_actually_do\": \"They wear them primarily in visible social settings (gym, group classes, outdoor activities) and rarely optimize actual jumping technique, often prioritizing aesthetics over measurable performance gains.\",\n  \"agent\": \"behavioral\"\n}"
     },
     "neuroscience": {
       "status": "completed",
-      "started_at": 1772812554.339291,
-      "completed_at": 1772812593.3889666,
-      "error": ""
+      "started_at": 1772814835.498747,
+      "completed_at": 1772814900.7574058,
+      "error": "",
+      "section_text": "{\n  \"insight\": \"Jumpers hesitate between performance anxiety (fear of injury/failure) and the desire to defy physical limitations, creating tension between safety and peak performance.\",\n  \"pre_decision_state\": \"Doubt about whether shoes will genuinely enable higher jumps or just feel like false promises, causing buyer's remorse anxiety.\",\n  \"subconscious_trigger\": \"Mastery and bodily autonomy\\u2014the primal need to exceed one's current physical boundaries and feel in control of explosive power.\",\n  \"subconscious_barrier\": \"Fear that specialized shoes won't deliver promised results, leaving the buyer feeling foolish for trusting marketing hype over physics.\",\n  \"what_brand_must_say\": \"Show real athletes achieving previously impossible heights with visible confidence in their body's responsiveness, not just shoe specs.\",\n  \"agent\": \"neuroscience\"\n}"
     },
     "sociologist": {
       "status": "completed",
-      "started_at": 1772812554.3396997,
-      "completed_at": 1772812596.8329146,
-      "error": ""
+      "started_at": 1772814835.4991624,
+      "completed_at": 1772814908.6418624,
+      "error": "",
+      "section_text": "{\n  \"insight\": \"The audience is constructing an identity as a high-performance athlete who demands specialized equipment for explosive, vertical movement\\u2014signaling athletic sophistication and commitment to biomechanical optimization.\",\n  \"identity_being_constructed\": \"Serious vertical athlete (basketball/volleyball player, parkour enthusiast, or plyometric trainer) who sees jumping as a measurable, trainable skill requiring specialized gear.\",\n  \"signaling_to_whom\": \"To peers in their athletic community and to themselves as someone who invests in marginal performance gains rather than generic 'running' footwear.\",\n  \"psychographic_profile\": \"High-engagement athlete seeking functional differentiation, performance metrics, and validation through specialized equipment; values specificity over versatility and belongs to communities with shared performance goals.\",\n  \"messaging_gap\": \"Most 'running shoes for jumping' messaging emphasizes cushioning/comfort (runner identity) rather than explosion, responsiveness, and power transfer (jumper identity)\\u2014creating a mismatch between the specialized product claim and generic athletic messaging.\",\n  \"agent\": \"sociologist\"\n}"
     },
     "linguist": {
-      "status": "completed",
-      "started_at": 1772812554.3400292,
-      "completed_at": 1772812590.5551472,
-      "error": ""
+      "status": "error",
+      "started_at": null,
+      "completed_at": 1772814835.4998796,
+      "error": "Agent 'linguist' is intentionally disabled via SWARM_DISABLED_AGENTS",
+      "section_text": ""
     },
     "contrarian": {
       "status": "completed",
-      "started_at": 1772812554.341378,
-      "completed_at": 1772812593.4808729,
-      "error": ""
+      "started_at": 1772814835.5109704,
+      "completed_at": 1772814911.430713,
+      "error": "",
+      "section_text": "{\n  \"insight\": \"Every jumping shoe focuses on vertical explosiveness, but ignores the psychological need for permission\\u2014jumpers are afraid of looking ridiculous or failing visibly, so they need shoes that signal competence to onlookers before they even leave the ground.\",\n  \"what_every_competitor_does\": \"All competitors obsess over spring technology, energy return, and ankle support specs while marketing to athletes as if they're already confident performers.\",\n  \"industry_blind_spot\": \"The social anxiety of jumping\\u2014especially for casual/beginner jumpers\\u2014is completely unaddressed; no brand acknowledges that people hesitate to jump because they fear judgment, not because their shoes lack bounce.\",\n  \"unclaimed_territory\": \"A jumping shoe brand that sells confidence-through-design rather than performance metrics: shoes with visible architectural confidence cues, accompanied by anti-perfectionism messaging that celebrates awkward first attempts and redefines jumping as a permission-based skill, not an elite one.\",\n  \"agent\": \"contrarian\"\n}"
     },
     "fear": {
       "status": "completed",
-      "started_at": 1772812554.3418186,
-      "completed_at": 1772812594.4218638,
-      "error": ""
+      "started_at": 1772814835.511669,
+      "completed_at": 1772814906.3270102,
+      "error": "",
+      "section_text": "{\n  \"insight\": \"Jumping shoe buyers fear they'll look ridiculous mid-landing or get injured trying to achieve athletic performance they don't actually possess, creating shame around admitting their vertical limits.\",\n  \"real_barriers\": \"Ankle instability during takeoff/landing that shoes can't fix; joint pain that reveals aging; the gap between Instagram jump videos and their actual athletic ability; embarrassment about needing shoes to do something 'natural'.\",\n  \"what_brands_refuse_to_name\": \"Most people's knees and ankles aren't built for explosive jumping regardless of footwear; the shoes won't make you athletic if you're sedentary; injury risk increases if you have poor form or weak stabilizer muscles; you might just be too old or out of shape for this.\",\n  \"channel_considerations\": \"Meta/Instagram needs to show real people with visible struggle/sweat (not perfect athletes) to reduce shame; TikTok should lean into fail-forward humor and recovery stories; YouTube needs honest injury-prevention education and form checks before the sale pitch; avoid all 'transform your jump' language that implies the shoe does the work.\",\n  \"agent\": \"fear\"\n}"
     },
     "meta": {
       "status": "completed",
-      "started_at": 1772812554.342715,
-      "completed_at": 1772812597.0201347,
-      "error": ""
+      "started_at": 1772814835.512209,
+      "completed_at": 1772814908.9904666,
+      "error": "",
+      "section_text": "{\n  \"insight\": \"Running shoes for jumping require demonstrating explosive performance and vertical gain\\u2014target athletes seeking competitive advantage across both platforms with platform-specific social proof.\",\n  \"facebook_strategy\": \"Use carousel ads showcasing before/after jump height comparisons with testimonials from basketball players and track athletes; target 18-45 year-old fitness enthusiasts, sports buyers, and gym members with lookalike audiences from athletic brands.\",\n  \"instagram_strategy\": \"Lead with short-form Reels of athletes mid-jump with slow-motion impact moments and captions highlighting spring technology; target fitness influencer followers, basketball/volleyball communities, and gym lifestyle accounts aged 16-35.\",\n  \"format_recommendation\": \"Reels/Stories for Instagram (vertical, dynamic, 9-15 sec) and video carousel for Facebook (multiple angles, testimonials, 6-8 cards); both formats should open with the jump moment, not the shoe.\",\n  \"targeting_angle\": \"Reach aspiring and competitive jumpers via sports interest stacking (basketball + volleyball + track) and engagement with athletic performance content rather than general 'runners.'\",\n  \"agent\": \"meta\"\n}"
     },
     "youtube_tiktok": {
       "status": "completed",
-      "started_at": 1772812554.3428128,
-      "completed_at": 1772812591.9447906,
-      "error": ""
+      "started_at": 1772814835.5131426,
+      "completed_at": 1772814904.2697492,
+      "error": "",
+      "section_text": "{\n  \"hook\": \"Watch me jump 2 feet higher in these shoes\\u2014no cap.\",\n  \"format\": \"Before/after split-screen with side-by-side jump height comparison, slow-motion on peak height.\",\n  \"content_angle\": \"Performance proof through immediate visual results that make viewers want to test their own jump height, tapping into the trending 'can you beat this' competitive energy.\",\n  \"agent\": \"youtube_tiktok\"\n}"
+    },
+    "video_script": {
+      "status": "completed",
+      "started_at": 1772814835.5156856,
+      "completed_at": 1772814909.48112,
+      "error": "",
+      "section_text": "You're leaving inches on the court. Every jump feels short. Every dunk attempt falls flat. Your feet need what your game deserves. Introducing AeroJump\u2014the running shoes engineered specifically for vertical power. Advanced spring technology propels you higher with every stride. Responsive cushioning absorbs impact so you can train harder, jump higher, perform longer. Athletes are already jumping three to five inches higher. Feel the difference on day one. AeroJump. Reach what you thought was impossible. Get yours at AeroJumpShoes.com today. Your next PR is waiting."
     },
     "contradiction": {
       "status": "completed",
-      "started_at": 1772812554.3432214,
-      "completed_at": 1772812600.0182457,
-      "error": ""
+      "started_at": 1772814835.5160828,
+      "completed_at": 1772814911.186871,
+      "error": "",
+      "section_text": "{\n  \"contradiction\": \"Cultural agent sees shoes as status theater where gear substitutes for discipline, while neuroscience agent insists buyers need genuine performance confidence to overcome fear of failure\\u2014one frames the shoe as aspirational shortcut, the other as legitimate anxiety-reducer.\",\n  \"agent_a\": \"Cultural\",\n  \"perspective_a\": \"Shoes are performance theater; consumers buy permission to transcend limits without earning them, making the gear itself the status symbol rather than actual vertical achievement.\",\n  \"agent_b\": \"Neuroscience\",\n  \"perspective_b\": \"Buyers are trapped between performance anxiety and mastery desire; they need real confidence in bodily responsiveness and fear that shoes won't deliver, creating genuine doubt that messaging must resolve.\",\n  \"tension\": \"If shoes are just aspirational shortcuts (cultural view), why do buyers experience real performance anxiety about whether they'll actually work (neuroscience view)? The contradiction reveals that buyers simultaneously want shortcuts AND believe in genuine physics.\",\n  \"creative_opportunity\": \"Market the shoe as a 'confidence technology' that removes safety anxiety\\u2014not by promising unearned vertical gains, but by guaranteeing the psychological permission to attempt harder jumps without fear of ankle collapse or injury, making the shortcut feel legitimate because it genuinely reduces the barrier (fear) that prevents training, not discipline itself.\"\n}"
     },
     "synthesizer": {
       "status": "completed",
-      "started_at": 1772812554.3435571,
-      "completed_at": 1772812602.666479,
-      "error": ""
+      "started_at": 1772814835.5164359,
+      "completed_at": 1772814914.670965,
+      "error": "",
+      "section_text": "{\n  \"facebook\": \"Your gym sees you hesitate before the jump\\u2014we built shoes that transfer doubt into takeoff, so your body moves before your brain catches up with fear.\",\n  \"instagram\": \"Verticality isn't a metric; it's a refusal. Post-gravity dominance starts with shoes engineered for the explosive second your peers are still deciding whether to try.\",\n  \"poster\": \"EXPLOSIVE POWER TRANSFERS HERE. Shoes built for jumpers who measure ambition in inches, not intentions.\"\n}"
     }
   }
 }

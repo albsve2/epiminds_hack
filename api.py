@@ -21,6 +21,7 @@ class RunRequest(BaseModel):
         "fear",
         "meta",
         "youtube_tiktok",
+        "video_script",
         "contradiction",
         "synthesizer",
     ]]] = None
@@ -47,6 +48,7 @@ ALL_SECTIONS = [
     "fear",
     "meta",
     "youtube_tiktok",
+    "video_script",
     "contradiction",
     "synthesizer",
 ]

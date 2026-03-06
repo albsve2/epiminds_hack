@@ -1,3 +1,4 @@
+import os
 import time, json
 from shared_whiteboard import (
     get_product_description,
@@ -14,14 +15,26 @@ from claude_client import call_claude
 AGENT = "synthesizer"
 SLEEP = 14
 
+
+def _expected_insight_count():
+    disabled_raw = os.getenv("SWARM_DISABLED_AGENTS", "")
+    disabled = {
+        name.strip().lower()
+        for name in disabled_raw.split(",")
+        if name and name.strip()
+    }
+    active_insight_agents = [name for name in INSIGHT_AGENTS if name not in disabled]
+    return len(active_insight_agents)
+
 def run():
     print(f"🚀 [{AGENT}] started")
+    expected_insights = _expected_insight_count()
     while not is_done():
         try:
             insights = get_insights()
             contradictions = get_contradictions()
             has_all = (
-                len(insights) >= len(INSIGHT_AGENTS) and
+                len(insights) >= expected_insights and
                 len(contradictions) >= 1 and
                 not bool(get_section(AGENT))
             )

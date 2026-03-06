@@ -13,6 +13,7 @@ type RunStatusResponse = {
       started_at: number | null;
       completed_at: number | null;
       error: string;
+      section_text: string;
     }
   >;
 };
@@ -27,6 +28,7 @@ const AGENT_ORDER = [
   "fear",
   "meta",
   "youtube_tiktok",
+  "video_script",
   "contradiction",
   "synthesizer",
 ] as const;
@@ -41,6 +43,7 @@ const AGENT_LABELS: Record<string, string> = {
   fear: "Fear",
   meta: "Meta",
   youtube_tiktok: "YouTube/TikTok",
+  video_script: "1-Min Video Script",
   contradiction: "Contradiction",
   synthesizer: "Synthesizer",
 };
@@ -69,6 +72,11 @@ const DOT_STYLES: Record<AgentStatus, string> = {
   error: "bg-red-500",
 };
 
+const formatSectionText = (raw: string | undefined) => {
+  if (!raw) return "";
+  return raw.trim();
+};
+
 const TeddyBearLoader = ({
   runStatus,
   trackingUnavailable,
@@ -84,6 +92,7 @@ const TeddyBearLoader = ({
       key: agent,
       label: AGENT_LABELS[agent],
       status,
+      sectionText: formatSectionText(current?.section_text),
     };
   });
 
@@ -122,19 +131,27 @@ const TeddyBearLoader = ({
           {agents.map((agent) => (
             <div
               key={agent.key}
-              className={`flex items-center justify-between rounded-xl border px-3 py-2 text-sm ${STATUS_STYLES[agent.status]}`}
+              className={`rounded-xl border px-3 py-2 text-sm ${STATUS_STYLES[agent.status]}`}
             >
-              <div className="flex items-center gap-2.5">
-                <span
-                  className={`h-2.5 w-2.5 rounded-full ${DOT_STYLES[agent.status]} ${
-                    agent.status === "running" ? "animate-pulse" : ""
-                  }`}
-                />
-                <span className="font-medium">{agent.label}</span>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className={`h-2.5 w-2.5 rounded-full ${DOT_STYLES[agent.status]} ${
+                      agent.status === "running" ? "animate-pulse" : ""
+                    }`}
+                  />
+                  <span className="font-medium">{agent.label}</span>
+                </div>
+                <span className="text-xs font-semibold tracking-wide uppercase">
+                  {STATUS_LABELS[agent.status]}
+                </span>
               </div>
-              <span className="text-xs font-semibold tracking-wide uppercase">
-                {STATUS_LABELS[agent.status]}
-              </span>
+
+              {agent.sectionText && (
+                <pre className="mt-2 max-h-28 overflow-auto rounded-md border border-black/5 bg-white/70 p-2 text-[11px] leading-relaxed whitespace-pre-wrap break-words">
+                  {agent.sectionText}
+                </pre>
+              )}
             </div>
           ))}
         </div>
