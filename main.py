@@ -6,9 +6,12 @@ from shared_whiteboard import (
     CAMPAIGN,
     get_contradictions,
     get_insights,
+    get_sections,
     get_synthesis,
+    finish_whiteboard_run_copy,
     is_done,
     reset_agent_sections,
+    start_whiteboard_run_copy,
 )
 
 # import all agents
@@ -24,6 +27,9 @@ from agents.youtube_tiktok import run as youtube_tiktok_run
 from agents.contradiction import run as contradiction_run
 from agents.synthesizer import run as synthesizer_run
 
+
+_RUN_LOCK = threading.Lock()
+
 def monitor():
     while not is_done():
         time.sleep(5)
@@ -37,8 +43,8 @@ def monitor():
         print(f"  Synthesis     : {'YES ✨' if synthesis else 'thinking...'}")
         print(f"{'='*50}")
 
-def print_final_result():
-    s = get_synthesis() or {}
+def print_final_result(synthesis):
+    s = synthesis or {}
     c = CAMPAIGN
 
     print("\n")
@@ -58,34 +64,74 @@ def print_final_result():
 
     print(f"\n{'█'*60}\n")
 
+
+def _campaign_snapshot():
+    return dict(CAMPAIGN)
+
+
+def run_swarm(campaign=None, timeout_seconds=240):
+    # The whiteboard and campaign are global shared state, so runs are serialized.
+    with _RUN_LOCK:
+        run_copy_path = None
+        original_campaign = _campaign_snapshot()
+        try:
+            if campaign:
+                # Replace the full campaign payload so agents only receive requested fields.
+                CAMPAIGN.clear()
+                CAMPAIGN.update({k: v for k, v in campaign.items() if v is not None})
+
+            run_copy_path = start_whiteboard_run_copy()
+            reset_agent_sections()
+
+            agents = [
+                cultural_run,
+                behavioral_run,
+                neuroscience_run,
+                sociologist_run,
+                linguist_run,
+                contrarian_run,
+                fear_run,
+                meta_run,
+                youtube_tiktok_run,
+                contradiction_run,
+                synthesizer_run,
+            ]
+
+            threads = []
+            for fn in agents:
+                t = threading.Thread(target=fn, daemon=True)
+                t.start()
+                threads.append(t)
+
+            started_at = time.time()
+            while not is_done():
+                if timeout_seconds and (time.time() - started_at) > timeout_seconds:
+                    raise TimeoutError(f"Swarm run exceeded timeout of {timeout_seconds} seconds")
+                time.sleep(1)
+
+            # Ensure all agent threads finish before the temporary whiteboard is cleaned up.
+            for t in threads:
+                t.join()
+
+            return {
+                "campaign": _campaign_snapshot(),
+                "insights": get_insights(),
+                "contradictions": get_contradictions(),
+                "synthesis": get_synthesis(),
+                "sections": get_sections(),
+            }
+        finally:
+            CAMPAIGN.clear()
+            CAMPAIGN.update(original_campaign)
+            finish_whiteboard_run_copy(run_copy_path)
+
 if __name__ == "__main__":
     print("🚀 SwarmInsight starting...")
-    reset_agent_sections()
     print(f"🎯 Brand  : {CAMPAIGN['brand']}")
     print(f"❓ Problem: {CAMPAIGN['problem']}\n")
 
-    agents = [
-        cultural_run,
-        behavioral_run,
-        neuroscience_run,
-        sociologist_run,
-        linguist_run,
-        contrarian_run,
-        fear_run,
-        meta_run,
-        youtube_tiktok_run,
-        contradiction_run,
-        synthesizer_run,
-        monitor,
-    ]
+    # Start a monitor in CLI mode for live progress logs.
+    threading.Thread(target=monitor, daemon=True).start()
+    result = run_swarm(timeout_seconds=240)
 
-    threads = []
-    for fn in agents:
-        t = threading.Thread(target=fn, daemon=True)
-        t.start()
-        threads.append(t)
-
-    while not is_done():
-        time.sleep(1)
-
-    print_final_result()
+    print_final_result(result.get("synthesis"))
