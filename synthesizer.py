@@ -1,5 +1,14 @@
 import time, json
-from blackboard import get_state, set_field, is_alive, is_done
+from shared_whiteboard import (
+    CAMPAIGN,
+    INSIGHT_AGENTS,
+    get_contradictions,
+    get_insights,
+    get_section,
+    read_whiteboard,
+    write_section,
+    is_done,
+)
 from claude_client import call_claude
 
 AGENT = "synthesizer"
@@ -7,20 +16,22 @@ SLEEP = 14
 
 def run():
     print(f"🚀 [{AGENT}] started")
-    while not is_done() and is_alive(AGENT):
+    while not is_done():
         try:
-            state = get_state()
+            insights = get_insights()
+            contradictions = get_contradictions()
             has_all = (
-                len(state["insights"]) >= 5 and
-                len(state["contradictions"]) >= 1 and
-                not state["synthesis"]
+                len(insights) >= len(INSIGHT_AGENTS) and
+                len(contradictions) >= 1 and
+                not bool(get_section(AGENT))
             )
             if has_all:
+                whiteboard_context = read_whiteboard()
                 result = call_claude(
-                    system='You are a campaign strategist synthesizer. Produce the emergent campaign insight that ONLY exists because all these perspectives collided. Return ONLY raw JSON as a single object: {"campaign_insight": "...", "emergent_message": "...", "why_nobody_else_sees_this": "...", "concrete_campaign_idea": "...", "tagline": "..."}',
-                    user=f"Campaign: {json.dumps(state['campaign'])}\nAll insights: {json.dumps(state['insights'])[:800]}\nContradictions: {json.dumps(state['contradictions'])[:400]}\nProduce the emergent campaign truth none of these agents saw alone."
+                    system='You are a campaign targeting specialist. Provide targeted audience segments based on the insights and contradictions. Return ONLY raw JSON as a single object: {"Meta Interests": "...", "Google Ads Audiences": "...", "TikTok Interests / Communities": "..."}',
+                    user=f"Campaign: {json.dumps(CAMPAIGN)}\nAll insights: {json.dumps(insights)[:2000]}\nContradictions: {json.dumps(contradictions)[:1200]}\nShared whiteboard context:\n{whiteboard_context[:5000]}\nProduce the emergent campaign truth none of these agents saw alone."
                 )
-                set_field("synthesis", result)
+                write_section(AGENT, result)
                 print(f"\n✨ [{AGENT}] SYNTHESIS COMPLETE")
         except Exception as e:
             print(f"[{AGENT} error] {e}")

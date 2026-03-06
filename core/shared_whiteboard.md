@@ -1,0 +1,40 @@
+# Product
+
+---
+
+# Competitor Insights
+
+<!-- START_AGENT_COMPETITOR_INSIGHTS -->
+<!-- END_AGENT_COMPETITOR_INSIGHTS -->
+
+---
+
+# Behavorial Agent
+
+<!-- START_AGENT_BEHAVIORAL_INSIGHTS -->
+<!-- END_AGENT_BEHAVIORAL_INSIGHTS -->
+
+---
+
+# Contradiction Insights
+
+<!-- START_AGENT_CONTRADICTION_INSIGHTS -->
+<!-- END_AGENT_CONTRADICTION_INSIGHTS -->
+
+---
+
+# Contrarian Insights
+<!-- START_AGENT_CONTRARIAN_INSIGHTS -->
+<!-- END_AGENT_CONTRARIAN_INSIGHTS -->
+
+---
+
+# Cultural Insights
+<!-- START_AGENT_CULTURAL_INSIGHTS -->
+<!-- END_AGENT_CULTURAL_INSIGHTS -->
+
+---
+
+# Target Interests
+<!-- START_AGENT_SYNTHESIZER_INSIGHTS -->
+<!-- END_AGENT_SYNTHESIZER_INSIGHTS -->
