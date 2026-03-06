@@ -6,7 +6,12 @@ Waddle: many voices, one campaign. Implies harmony emerging from disagreement. A
 
 The system consists of two primary components:
 1. **Frontend**: A Web Client built with modern JavaScript tooling (Vite, TailwindCSS) used to interact with the FastAPI. 
-2. **Backend**: A multi-threaded, agentic Python application exposing a REST API via **FastAPI** to orchestrate the swarm of AI agents.
+2. **Backend**: A multi-threaded, agentic Python application exposing a REST API via **FastAPI** to provide a swarm of AI agents.
+
+### Architecture Principles
+- **Flat topology**: Agents are peers, not a dependency chain; each agent thread can run independently and write to its own whiteboard section.
+- **Robust by design**: Runs tolerate missing/disabled agents (for example via `SWARM_DISABLED_AGENTS`) because each contribution is isolated and optional to the global insight set.
+- **Whiteboard-first coordination**: Agents coordinate only through a shared Markdown whiteboard, which avoids tight coupling and keeps failure domains local.
 
 ## Component Breakdown
 
@@ -26,9 +31,7 @@ The system consists of two primary components:
 
 ### 3. State Management: The Shared Whiteboard (`shared_whiteboard.py`)
 - Employs a **Blackboard architectural pattern**. Agents do not communicate directly with each other; instead, they read from and write to a shared Markdown file acting as a whiteboard.
-- For each run, a temporary copy of a template whiteboard (`core/shared_whiteboard.md`) is created and assigned as the active workspace.
-- **Thread Safety**: Access to the whiteboard is protected by a global `threading.RLock`.
-- Each agent targets specific sections in the Markdown file, delineated by HTML comment markers (e.g., `<!-- START_AGENT_CULTURAL_INSIGHTS -->`).
+- Section isolation means one failing/disabled agent does not block other agents from reading/writing their own sections.
 
 ### 4. LLM Client (`claude_client.py`)
 - A lightweight wrapper around the `anthropic` Python SDK.
@@ -38,24 +41,20 @@ The system consists of two primary components:
 ### 5. Agents (`agents/`)
 The AI agents are implemented as long-running threads that poll the state of the whiteboard. They generally sleep, read the state, perform an LLM call when their criteria are met, and write their results back to the board.
 
-There are three tiers of agents:
-1. **Insight Agents (10 Agents)**: 
-   - These agents act as independent domain experts (`behavioral`, `cultural`, `neuroscience`, `sociologist`, `linguist`, `competitor/contrarian`, `fear`, `meta`, `youtube_tiktok`, `video_script`).
-   - They execute concurrently as soon as the swarm is launched to provide multidisciplinary observations.
-2. **Contradiction Agent**: 
-   - A secondary-level agent that observes the outputs of the Insight Agents to extract conceptual conflicts or paradoxes.
-3. **Synthesizer Agent**: 
-   - The final stage of the application.
-   - It polls the whiteboard state and waits until all 10 Insight Agents and the Contradiction Agent have finished contributing.
-   - It then leverages all the accumulated context to generate the final creative briefs for Facebook, Instagram, and a visual poster.
-   - Once the Synthesizer writes its result, `is_done()` is evaluated as true, resulting in the successful completion of the global run loop.
+Runtime agent list (one-line each):
+- `cultural`: Adds market and culture-specific context, norms, and signals to the whiteboard.
+- `behavioral`: Extracts behavior patterns, friction points, and user decision triggers.
+- `neuroscience`: Frames insights through attention, reward, memory, and cognitive bias.
+- `sociologist`: Maps group dynamics, identity effects, and social proof mechanisms.
+- `linguist`: Proposes language framing, tone cues, and phrase-level persuasion choices.
+- `contrarian`: Challenges consensus by writing intentionally opposing strategic angles.
+- `fear`: Surfaces anxiety/risk-driven motivators and protective messaging opportunities.
+- `meta`: Audits overall strategy coherence and identifies blind spots across perspectives.
+- `youtube_tiktok`: Generates short-form platform-native hooks and distribution ideas.
+- `video_script`: Converts insights into practical script direction and narrative beats.
+- `contradiction`: Detects conflicts between agent outputs and writes explicit paradoxes/tradeoffs.
+- `synthesizer`: Provides channel briefs from all available whiteboard sections.
 
-## Control Flow of a Swarm Run
+Notes:
+- Any agent can be disabled without collapsing the architecture.
 
-1. **Initialization:** The user submits a product description via `POST /run` (or the CLI).
-2. **Setup:** The orchestrator creates a temporary copy of the shared whiteboard markdown and overrides the global workspace.
-3. **Startup:** Threads are spawned for all 12 agents simultaneously.
-4. **Execution Stage 1 (Insights):** The 10 insight agents independently query Claude and write their conclusions into their respective designated sections in the whiteboard file.
-5. **Execution Stage 2 (Contradiction):** The contradiction agent analyzes the findings (potentially while Stage 1 is still ongoing or wrapping up, depending on its internal logic) and reports conflicting viewpoints.
-6. **Execution Stage 3 (Synthesis):** The synthesizer detects that all prerequisite sections are populated with content (JSON payloads or text scripts). It reads the whole board, invokes Claude one last time to produce the marketing briefs, and writes its output out.
-7. **Cleanup:** The main run loop detects that the `is_done()` condition is met. Threads are joined, results are gathered, and the temporary whiteboard file is destroyed. The API returns the payload.
