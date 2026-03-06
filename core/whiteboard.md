@@ -100,23 +100,6 @@ Sources:
 
 # Target Interests
 
-Meta:
-- CrossFit
-- Gymshark
-- MyFitnessPal
-
-Google:
-- Fitness nutrition
-- Healthy lifestyle
-
-TikTok:
-- #gymtok
-- #proteinshake
-
----
-
-# Target Interests
-
 <!-- START_AGENT_INTERESTS_INSIGHTS -->
 
 ## Meta (Facebook / Instagram)
