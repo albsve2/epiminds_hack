@@ -24,6 +24,9 @@ from agents.youtube_tiktok import run as youtube_tiktok_run
 from agents.contradiction import run as contradiction_run
 from agents.synthesizer import run as synthesizer_run
 
+
+_RUN_LOCK = threading.Lock()
+
 def monitor():
     while not is_done():
         time.sleep(5)
@@ -58,34 +61,69 @@ def print_final_result():
 
     print(f"\n{'█'*60}\n")
 
+
+def _campaign_snapshot():
+    return {
+        "brand": CAMPAIGN.get("brand", ""),
+        "problem": CAMPAIGN.get("problem", ""),
+        "current_approach": CAMPAIGN.get("current_approach", ""),
+        "goal": CAMPAIGN.get("goal", ""),
+        "channels": CAMPAIGN.get("channels", ""),
+    }
+
+
+def run_swarm(campaign=None, timeout_seconds=240):
+    # The whiteboard and campaign are global shared state, so runs are serialized.
+    with _RUN_LOCK:
+        original_campaign = _campaign_snapshot()
+        try:
+            if campaign:
+                CAMPAIGN.update({k: v for k, v in campaign.items() if v is not None})
+
+            reset_agent_sections()
+
+            agents = [
+                cultural_run,
+                behavioral_run,
+                neuroscience_run,
+                sociologist_run,
+                linguist_run,
+                contrarian_run,
+                fear_run,
+                meta_run,
+                youtube_tiktok_run,
+                contradiction_run,
+                synthesizer_run,
+            ]
+
+            threads = []
+            for fn in agents:
+                t = threading.Thread(target=fn, daemon=True)
+                t.start()
+                threads.append(t)
+
+            started_at = time.time()
+            while not is_done():
+                if timeout_seconds and (time.time() - started_at) > timeout_seconds:
+                    raise TimeoutError(f"Swarm run exceeded timeout of {timeout_seconds} seconds")
+                time.sleep(1)
+
+            return {
+                "campaign": _campaign_snapshot(),
+                "insights": get_insights(),
+                "contradictions": get_contradictions(),
+                "synthesis": get_synthesis(),
+            }
+        finally:
+            CAMPAIGN.update(original_campaign)
+
 if __name__ == "__main__":
     print("🚀 SwarmInsight starting...")
-    reset_agent_sections()
     print(f"🎯 Brand  : {CAMPAIGN['brand']}")
     print(f"❓ Problem: {CAMPAIGN['problem']}\n")
 
-    agents = [
-        cultural_run,
-        behavioral_run,
-        neuroscience_run,
-        sociologist_run,
-        linguist_run,
-        contrarian_run,
-        fear_run,
-        meta_run,
-        youtube_tiktok_run,
-        contradiction_run,
-        synthesizer_run,
-        monitor,
-    ]
-
-    threads = []
-    for fn in agents:
-        t = threading.Thread(target=fn, daemon=True)
-        t.start()
-        threads.append(t)
-
-    while not is_done():
-        time.sleep(1)
+    # Start a monitor in CLI mode for live progress logs.
+    threading.Thread(target=monitor, daemon=True).start()
+    run_swarm(timeout_seconds=240)
 
     print_final_result()
