@@ -1,6 +1,7 @@
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 
+import json
 import threading, time
 from shared_whiteboard import (
     get_contradictions,
@@ -11,6 +12,7 @@ from shared_whiteboard import (
     finish_whiteboard_run_copy,
     is_done,
     reset_agent_sections,
+    section_has_content,
     set_product_description,
     start_whiteboard_run_copy,
 )
@@ -30,6 +32,128 @@ from agents.synthesizer import run as synthesizer_run
 
 
 _RUN_LOCK = threading.Lock()
+_STATUS_LOCK = threading.RLock()
+_STATUS_FILE = os.path.join(os.path.dirname(__file__), "core", "run_status.json")
+
+AGENT_ORDER = [
+    "cultural",
+    "behavioral",
+    "neuroscience",
+    "sociologist",
+    "linguist",
+    "contrarian",
+    "fear",
+    "meta",
+    "youtube_tiktok",
+    "contradiction",
+    "synthesizer",
+]
+
+
+def _blank_agent_statuses():
+    return {
+        name: {
+            "status": "idle",
+            "started_at": None,
+            "completed_at": None,
+            "error": "",
+        }
+        for name in AGENT_ORDER
+    }
+
+
+_RUN_STATUS = {
+    "is_running": False,
+    "started_at": None,
+    "finished_at": None,
+    "agent_statuses": _blank_agent_statuses(),
+}
+
+
+def _persist_run_status_locked():
+    os.makedirs(os.path.dirname(_STATUS_FILE), exist_ok=True)
+    temp_path = f"{_STATUS_FILE}.tmp"
+    with open(temp_path, "w", encoding="utf-8") as f:
+        json.dump(_RUN_STATUS, f, ensure_ascii=True, indent=2)
+    os.replace(temp_path, _STATUS_FILE)
+
+
+def _load_persisted_run_status():
+    try:
+        with open(_STATUS_FILE, "r", encoding="utf-8") as f:
+            parsed = json.load(f)
+            if isinstance(parsed, dict):
+                return parsed
+    except Exception:
+        return None
+    return None
+
+
+def _set_run_started(now):
+    with _STATUS_LOCK:
+        _RUN_STATUS["is_running"] = True
+        _RUN_STATUS["started_at"] = now
+        _RUN_STATUS["finished_at"] = None
+        _RUN_STATUS["agent_statuses"] = {
+            name: {
+                "status": "pending",
+                "started_at": None,
+                "completed_at": None,
+                "error": "",
+            }
+            for name in AGENT_ORDER
+        }
+        _persist_run_status_locked()
+
+
+def _set_run_finished(now):
+    with _STATUS_LOCK:
+        _RUN_STATUS["is_running"] = False
+        _RUN_STATUS["finished_at"] = now
+        _persist_run_status_locked()
+
+
+def _set_agent_started(agent_name, now):
+    with _STATUS_LOCK:
+        agent = _RUN_STATUS["agent_statuses"][agent_name]
+        agent["status"] = "running"
+        agent["started_at"] = now
+        agent["error"] = ""
+        _persist_run_status_locked()
+
+
+def _set_agent_completed(agent_name, now):
+    with _STATUS_LOCK:
+        agent = _RUN_STATUS["agent_statuses"][agent_name]
+        agent["status"] = "completed"
+        agent["completed_at"] = now
+        _persist_run_status_locked()
+
+
+def _set_agent_error(agent_name, now, error):
+    with _STATUS_LOCK:
+        agent = _RUN_STATUS["agent_statuses"][agent_name]
+        agent["status"] = "error"
+        agent["completed_at"] = now
+        agent["error"] = str(error)
+        _persist_run_status_locked()
+
+
+def get_run_status_snapshot():
+    persisted = _load_persisted_run_status()
+    if persisted:
+        return persisted
+
+    with _STATUS_LOCK:
+        return {
+            "is_running": _RUN_STATUS["is_running"],
+            "started_at": _RUN_STATUS["started_at"],
+            "finished_at": _RUN_STATUS["finished_at"],
+            "agent_statuses": {
+                name: dict(status)
+                for name, status in _RUN_STATUS["agent_statuses"].items()
+            },
+        }
 
 def monitor():
     while not is_done():
@@ -83,24 +207,36 @@ def run_swarm(product_description=None, timeout_seconds=240):
 
             run_copy_path = start_whiteboard_run_copy()
             reset_agent_sections()
+            _set_run_started(time.time())
 
             agents = [
-                cultural_run,
-                behavioral_run,
-                neuroscience_run,
-                sociologist_run,
-                linguist_run,
-                contrarian_run,
-                fear_run,
-                meta_run,
-                youtube_tiktok_run,
-                contradiction_run,
-                synthesizer_run,
+                ("cultural", cultural_run),
+                ("behavioral", behavioral_run),
+                ("neuroscience", neuroscience_run),
+                ("sociologist", sociologist_run),
+                ("linguist", linguist_run),
+                ("contrarian", contrarian_run),
+                ("fear", fear_run),
+                ("meta", meta_run),
+                ("youtube_tiktok", youtube_tiktok_run),
+                ("contradiction", contradiction_run),
+                ("synthesizer", synthesizer_run),
             ]
 
             threads = []
-            for fn in agents:
-                t = threading.Thread(target=fn, daemon=True)
+
+            def run_agent(agent_name, fn):
+                _set_agent_started(agent_name, time.time())
+                try:
+                    fn()
+                    if section_has_content(agent_name):
+                        _set_agent_completed(agent_name, time.time())
+                except Exception as exc:
+                    _set_agent_error(agent_name, time.time(), exc)
+                    raise
+
+            for agent_name, fn in agents:
+                t = threading.Thread(target=run_agent, args=(agent_name, fn), daemon=True)
                 t.start()
                 threads.append(t)
 
@@ -122,6 +258,7 @@ def run_swarm(product_description=None, timeout_seconds=240):
                 "sections": get_sections(),
             }
         finally:
+            _set_run_finished(time.time())
             set_product_description(original_product_description)
             finish_whiteboard_run_copy(run_copy_path)
 

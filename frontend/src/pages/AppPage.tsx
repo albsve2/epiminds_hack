@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import TeddyBearLoader from "@/components/app/TeddyBearLoader";
@@ -13,6 +13,28 @@ type CampaignRunResponse = {
   sections?: Record<string, unknown>;
 };
 
+type AgentStatus = "idle" | "pending" | "running" | "completed" | "error";
+
+type RunStatusResponse = {
+  is_running: boolean;
+  started_at: number | null;
+  finished_at: number | null;
+  agent_statuses: Record<
+    string,
+    {
+      status: AgentStatus;
+      started_at: number | null;
+      completed_at: number | null;
+      error: string;
+    }
+  >;
+};
+
+type RunStatusState = {
+  runStatus: RunStatusResponse | null;
+  trackingUnavailable: boolean;
+};
+
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000";
 
 const AppPage = () => {
@@ -21,7 +43,48 @@ const AppPage = () => {
   const [submittedIdea, setSubmittedIdea] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [campaignResult, setCampaignResult] = useState<CampaignRunResponse | null>(null);
+  const [runStatusState, setRunStatusState] = useState<RunStatusState>({
+    runStatus: null,
+    trackingUnavailable: false,
+  });
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (state !== "loading") return;
+
+    let isMounted = true;
+
+    const pollRunStatus = async () => {
+      try {
+        const response = await fetch(`${API_BASE_URL}/run-status?t=${Date.now()}`, {
+          cache: "no-store",
+        });
+        if (response.status === 404) {
+          if (isMounted) {
+            setRunStatusState({ runStatus: null, trackingUnavailable: true });
+          }
+          return;
+        }
+
+        if (!response.ok) return;
+
+        const status: RunStatusResponse = await response.json();
+        if (isMounted) {
+          setRunStatusState({ runStatus: status, trackingUnavailable: false });
+        }
+      } catch {
+        // Ignore transient polling failures while the run request is active.
+      }
+    };
+
+    pollRunStatus();
+    const intervalId = window.setInterval(pollRunStatus, 1000);
+
+    return () => {
+      isMounted = false;
+      window.clearInterval(intervalId);
+    };
+  }, [state]);
 
   const handleSubmit = async () => {
     const trimmedIdea = idea.trim();
@@ -29,6 +92,7 @@ const AppPage = () => {
 
     setErrorMessage("");
     setSubmittedIdea(trimmedIdea);
+    setRunStatusState({ runStatus: null, trackingUnavailable: false });
     setState("loading");
 
     try {
@@ -62,6 +126,7 @@ const AppPage = () => {
     setSubmittedIdea("");
     setErrorMessage("");
     setCampaignResult(null);
+    setRunStatusState({ runStatus: null, trackingUnavailable: false });
     setState("onboarding");
   };
 
@@ -137,7 +202,12 @@ const AppPage = () => {
             </div>
           )}
 
-          {state === "loading" && <TeddyBearLoader />}
+          {state === "loading" && (
+            <TeddyBearLoader
+              runStatus={runStatusState.runStatus}
+              trackingUnavailable={runStatusState.trackingUnavailable}
+            />
+          )}
 
           {state === "results" && <CampaignResults idea={submittedIdea} result={campaignResult} />}
         </div>

@@ -6,7 +6,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from main import run_swarm
+from main import get_run_status_snapshot, run_swarm
 class RunRequest(BaseModel):
     product_description: str = Field(..., min_length=1)
     timeout_seconds: int = Field(default=240, ge=30, le=1800)
@@ -81,3 +81,8 @@ def run_campaign(payload: RunRequest) -> Dict[str, Any]:
         response["sections"] = {name: available.get(name, "") for name in names}
 
     return response
+
+
+@app.get("/run-status")
+def run_status() -> Dict[str, Any]:
+    return get_run_status_snapshot()

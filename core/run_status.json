@@ -1,0 +1,73 @@
+{
+  "is_running": false,
+  "started_at": 1772812554.3368087,
+  "finished_at": 1772812602.667902,
+  "agent_statuses": {
+    "cultural": {
+      "status": "completed",
+      "started_at": 1772812554.3385558,
+      "completed_at": 1772812590.4005094,
+      "error": ""
+    },
+    "behavioral": {
+      "status": "completed",
+      "started_at": 1772812554.3387563,
+      "completed_at": 1772812595.4676077,
+      "error": ""
+    },
+    "neuroscience": {
+      "status": "completed",
+      "started_at": 1772812554.339291,
+      "completed_at": 1772812593.3889666,
+      "error": ""
+    },
+    "sociologist": {
+      "status": "completed",
+      "started_at": 1772812554.3396997,
+      "completed_at": 1772812596.8329146,
+      "error": ""
+    },
+    "linguist": {
+      "status": "completed",
+      "started_at": 1772812554.3400292,
+      "completed_at": 1772812590.5551472,
+      "error": ""
+    },
+    "contrarian": {
+      "status": "completed",
+      "started_at": 1772812554.341378,
+      "completed_at": 1772812593.4808729,
+      "error": ""
+    },
+    "fear": {
+      "status": "completed",
+      "started_at": 1772812554.3418186,
+      "completed_at": 1772812594.4218638,
+      "error": ""
+    },
+    "meta": {
+      "status": "completed",
+      "started_at": 1772812554.342715,
+      "completed_at": 1772812597.0201347,
+      "error": ""
+    },
+    "youtube_tiktok": {
+      "status": "completed",
+      "started_at": 1772812554.3428128,
+      "completed_at": 1772812591.9447906,
+      "error": ""
+    },
+    "contradiction": {
+      "status": "completed",
+      "started_at": 1772812554.3432214,
+      "completed_at": 1772812600.0182457,
+      "error": ""
+    },
+    "synthesizer": {
+      "status": "completed",
+      "started_at": 1772812554.3435571,
+      "completed_at": 1772812602.666479,
+      "error": ""
+    }
+  }
+}
