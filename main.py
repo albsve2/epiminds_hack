@@ -7,6 +7,7 @@ from shared_whiteboard import (
     get_contradictions,
     get_insights,
     get_product_description,
+    get_section,
     get_sections,
     get_synthesis,
     finish_whiteboard_run_copy,
@@ -35,6 +36,19 @@ _RUN_LOCK = threading.Lock()
 _STATUS_LOCK = threading.RLock()
 _STATUS_FILE = os.path.join(os.path.dirname(__file__), "core", "run_status.json")
 
+
+def _parse_disabled_agents():
+    # Keep linguist disabled by default for resilience demos; override with SWARM_DISABLED_AGENTS.
+    raw = os.getenv("SWARM_DISABLED_AGENTS", "linguist")
+    return {
+        name.strip().lower()
+        for name in raw.split(",")
+        if name and name.strip()
+    }
+
+
+DISABLED_AGENTS = _parse_disabled_agents()
+
 AGENT_ORDER = [
     "cultural",
     "behavioral",
@@ -57,6 +71,7 @@ def _blank_agent_statuses():
             "started_at": None,
             "completed_at": None,
             "error": "",
+            "section_text": "",
         }
         for name in AGENT_ORDER
     }
@@ -100,6 +115,7 @@ def _set_run_started(now):
                 "started_at": None,
                 "completed_at": None,
                 "error": "",
+                "section_text": "",
             }
             for name in AGENT_ORDER
         }
@@ -127,6 +143,7 @@ def _set_agent_completed(agent_name, now):
         agent = _RUN_STATUS["agent_statuses"][agent_name]
         agent["status"] = "completed"
         agent["completed_at"] = now
+        agent["section_text"] = get_section(agent_name)
         _persist_run_status_locked()
 
 
@@ -223,6 +240,9 @@ def run_swarm(product_description=None, timeout_seconds=240):
                 ("synthesizer", synthesizer_run),
             ]
 
+            if "synthesizer" in DISABLED_AGENTS:
+                raise ValueError("synthesizer cannot be disabled because runs complete when it writes output")
+
             threads = []
 
             def run_agent(agent_name, fn):
@@ -236,6 +256,13 @@ def run_swarm(product_description=None, timeout_seconds=240):
                     raise
 
             for agent_name, fn in agents:
+                if agent_name in DISABLED_AGENTS:
+                    _set_agent_error(
+                        agent_name,
+                        time.time(),
+                        f"Agent '{agent_name}' is intentionally disabled via SWARM_DISABLED_AGENTS",
+                    )
+                    continue
                 t = threading.Thread(target=run_agent, args=(agent_name, fn), daemon=True)
                 t.start()
                 threads.append(t)

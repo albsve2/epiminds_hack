@@ -1,73 +1,84 @@
 {
   "is_running": false,
-  "started_at": 1772812554.3368087,
-  "finished_at": 1772812602.667902,
+  "started_at": 1772812756.5330887,
+  "finished_at": 1772812804.7536945,
   "agent_statuses": {
     "cultural": {
       "status": "completed",
-      "started_at": 1772812554.3385558,
-      "completed_at": 1772812590.4005094,
-      "error": ""
+      "started_at": 1772812756.5335147,
+      "completed_at": 1772812792.9726603,
+      "error": "",
+      "section_text": "{\n  \"insight\": \"Long jump running shoes represent a cultural moment where niche athletic specialization is becoming democratized and aspirational beyond elite competition\\u2014people want specialized gear to feel like committed athletes, not just casual exercisers.\",\n  \"cultural_shifts_brands_miss\": \"The shift from 'performance for the few' to 'identity performance for the many'\\u2014most brands still market these as technical tools when they're actually status symbols and identity markers for amateur athletes seeking legitimacy.\",\n  \"product_meaning_beyond_function\": \"Owning specialized long jump shoes signals serious commitment, technical knowledge, and aspirational athleticism; it's a way to belong to an imagined community of 'real' athletes rather than gym-goers.\",\n  \"brand_vs_culture_gap\": \"Brands emphasize biomechanical specs and material innovation while culture wants permission to feel elite, access to insider knowledge, and validation that their niche hobby makes them 'different.'\",\n  \"agent\": \"cultural\"\n}"
     },
     "behavioral": {
       "status": "completed",
-      "started_at": 1772812554.3387563,
-      "completed_at": 1772812595.4676077,
-      "error": ""
+      "started_at": 1772812756.533807,
+      "completed_at": 1772812797.2592106,
+      "error": "",
+      "section_text": "{\n  \"insight\": \"Buyers claim they want performance enhancement for competition but actually seek validation through specialized athletic identity and social proof within niche communities.\",\n  \"stated_motivation\": \"I need specialized footwear to improve my long jump performance and competitive results.\",\n  \"real_psychological_driver\": \"Status signaling and tribal belonging\\u2014owning sport-specific gear signals commitment and insider status to a select athletic community.\",\n  \"what_they_tell_themselves\": \"These shoes will give me a competitive edge and help me jump farther.\",\n  \"what_they_actually_do\": \"They buy the shoes primarily to visibly identify as a serious athlete and receive validation from coaches/peers who recognize specialized equipment investment.\",\n  \"agent\": \"behavioral\"\n}"
     },
     "neuroscience": {
       "status": "completed",
-      "started_at": 1772812554.339291,
-      "completed_at": 1772812593.3889666,
-      "error": ""
+      "started_at": 1772812756.5367115,
+      "completed_at": 1772812794.4608026,
+      "error": "",
+      "section_text": "{\n  \"insight\": \"Athletes hesitate between specialized long jump shoes and general running shoes, fearing expensive gear won't translate to actual performance gains.\",\n  \"pre_decision_state\": \"Performance anxiety masked as equipment skepticism\\u2014doubting whether premium shoes justify the investment or if technique matters more.\",\n  \"subconscious_trigger\": \"The need for tangible proof of control and mastery; athletes want to feel their effort directly causes results, not random equipment.\",\n  \"subconscious_barrier\": \"Deep uncertainty whether shoes enable distance or if they're just expensive reassurance that masks personal athletic inadequacy.\",\n  \"what_brand_must_say\": \"These shoes amplify your existing power by reducing ground contact friction\\u2014you're already capable; this removes what's holding you back.\",\n  \"agent\": \"neuroscience\"\n}"
     },
     "sociologist": {
       "status": "completed",
-      "started_at": 1772812554.3396997,
-      "completed_at": 1772812596.8329146,
-      "error": ""
+      "started_at": 1772812756.5373588,
+      "completed_at": 1772812798.8823268,
+      "error": "",
+      "section_text": "{\n  \"insight\": \"Long jump running shoes create a niche identity intersection between serious track athletes and casual fitness enthusiasts who want specialized, performance-coded footwear to signal technical expertise.\",\n  \"identity_being_constructed\": \"A disciplined, technically-competent athlete who invests in sport-specific gear and views themselves as serious about their training discipline rather than casual recreational runners.\",\n  \"signaling_to_whom\": \"Peer athletes and coaches within their sport community who recognize long-jump-specific shoe engineering as a marker of commitment and technical knowledge.\",\n  \"psychographic_profile\": \"Performance-oriented, detail-focused individualists who value optimization and specialization over versatility, willing to invest in category-specific solutions that others overlook.\",\n  \"messaging_gap\": \"Most brands messaging long-jump shoes emphasize generic 'performance' or 'speed' rather than the identity signal of being knowledgeable enough to choose sport-specific equipment, missing the prestige of technical insider status.\",\n  \"agent\": \"sociologist\"\n}"
     },
     "linguist": {
       "status": "completed",
-      "started_at": 1772812554.3400292,
-      "completed_at": 1772812590.5551472,
-      "error": ""
+      "started_at": 1772812756.5381246,
+      "completed_at": 1772812792.7903483,
+      "error": "",
+      "section_text": "{\n  \"insight\": \"Athletes say 'pop' and 'spring' for takeoff feel; brands say 'responsive cushioning' which sounds clinical and disconnects from the explosive moment that matters.\",\n  \"brand_vocabulary\": \"advanced midsole technology, energy return, biomechanical optimization, propulsive platform, impact attenuation\",\n  \"customer_vocabulary\": \"gives me that pop, feels bouncy off the board, my feet snap back, grips when I plant, doesn't feel dead\",\n  \"never_say\": \"designed for long jump athletes\\u2014it's category jargon that erases the individual; never use 'maximum distance' (makes it sound mechanical, not personal)\",\n  \"say_instead\": \"built for that split-second explosion when you need your feet to answer back; say 'athletes who jump' instead of naming the sport\",\n  \"agent\": \"linguist\"\n}"
     },
     "contrarian": {
       "status": "completed",
-      "started_at": 1772812554.341378,
-      "completed_at": 1772812593.4808729,
-      "error": ""
+      "started_at": 1772812756.538589,
+      "completed_at": 1772812796.063139,
+      "error": "",
+      "section_text": "{\n  \"insight\": \"Long jump shoe competitors obsess over landing mechanics (cushioning, stability) while completely ignoring that elite jumpers' success is determined 80% by approach speed and takeoff power\\u2014not impact absorption.\",\n  \"what_every_competitor_does\": \"All brands focus marketing on cushioning, pronation control, and landing protection; they treat long jump shoes as modified distance running shoes.\",\n  \"industry_blind_spot\": \"The actual performance bottleneck is anterior chain power transfer and explosive propulsion during the final 3 strides before takeoff, which no shoe currently addresses through design or positioning.\",\n  \"unclaimed_territory\": \"A shoe designed explicitly for maximum force transmission (rigid forefoot, minimal cushioning underfoot during drive phase, aggressive heel-to-toe rocker for velocity building) marketed as a 'power platform' rather than a 'protection device'\\u2014flipping the entire value proposition.\",\n  \"agent\": \"contrarian\"\n}"
     },
     "fear": {
       "status": "completed",
-      "started_at": 1772812554.3418186,
-      "completed_at": 1772812594.4218638,
-      "error": ""
+      "started_at": 1772812756.54197,
+      "completed_at": 1772812799.526709,
+      "error": "",
+      "section_text": "{\n  \"insight\": \"Long jumpers fear that specialized shoes won't actually improve their distance, making them feel foolish for investing in expensive gear when their real limitation is training, genetics, or technique they can't fix.\",\n  \"real_barriers\": \"Terror of wasting money on a marginal product; shame about being a mid-tier athlete buying 'pro' equipment; anxiety that shoes expose their lack of natural ability; doubt that takeoff mechanics can be outsourced to footwear.\",\n  \"what_brands_refuse_to_name\": \"These shoes cannot buy you distance you don't have the power to generate\\u2014brands hide that 70% of long jump performance is neuromuscular, not equipment; they never admit most buyers are hobbyists who'll never feel the difference.\",\n  \"channel_considerations\": \"TikTok/YouTube: Show actual jumpers failing and improving through training, not just shoe reveals; Meta: Use testimonials from overlooked athletes proving marginal gains, avoid aspirational elite imagery; avoid all channels: the lie that shoes alone close performance gaps.\",\n  \"agent\": \"fear\"\n}"
     },
     "meta": {
       "status": "completed",
-      "started_at": 1772812554.342715,
-      "completed_at": 1772812597.0201347,
-      "error": ""
+      "started_at": 1772812756.5422273,
+      "completed_at": 1772812798.8810742,
+      "error": "",
+      "section_text": "{\n  \"insight\": \"Long jump athletes are performance-obsessed, data-driven competitors who value marginal gains and visual proof of improved technique/distance.\",\n  \"facebook_strategy\": \"Use carousel ads showcasing before/after jump distances with athlete testimonials, targeting parents of young athletes (25-55) and coaches with interest in sports equipment and training.\",\n  \"instagram_strategy\": \"Deploy Reels featuring slow-motion jump sequences with distance overlays and athlete success stories, targeting 16-35 year-old competitive jumpers who follow track & field accounts.\",\n  \"format_recommendation\": \"Short-form video (Reels/Stories for Instagram, Reels/In-Feed for Facebook) emphasizing explosive power and measurable distance gains with athlete POV perspective.\",\n  \"targeting_angle\": \"Layer interest in track & field, long jump, athletics training, sports performance with custom audiences of coaches, competitive youth athletes, and parents investing in their child's athletic development.\",\n  \"agent\": \"meta\"\n}"
     },
     "youtube_tiktok": {
       "status": "completed",
-      "started_at": 1772812554.3428128,
-      "completed_at": 1772812591.9447906,
-      "error": ""
+      "started_at": 1772812756.543385,
+      "completed_at": 1772812792.972359,
+      "error": "",
+      "section_text": "{\n  \"insight\": \"Long jump athletes need shoes that prove performance through measurable distance gains, creating urgency among competitive jumpers seeking marginal improvements.\",\n  \"tiktok_strategy\": \"Fast-paced before/after distance comparisons with on-screen metrics, trending audio, and athlete testimonials in 15-60 second format emphasizing immediate results.\",\n  \"youtube_strategy\": \"Deep-dive technical breakdowns (8-15 min) showing shoe technology, athlete training montages, slow-motion jump analysis, and real competition footage building credibility.\",\n  \"hook_recommendation\": \"\\\"I added 8 inches to my long jump in one week\\u2014here's the shoe nobody's talking about\\\" (TikTok) vs. \\\"We tested every long jump shoe on the market, here's what actually matters\\\" (YouTube).\",\n  \"content_angle\": \"David vs. Goliath angle: unknown brand outperforming Nike/Adidas through specialized engineering, or insider secret that coaches don't want competitors knowing about.\",\n  \"agent\": \"youtube_tiktok\"\n}"
     },
     "contradiction": {
       "status": "completed",
-      "started_at": 1772812554.3432214,
-      "completed_at": 1772812600.0182457,
-      "error": ""
+      "started_at": 1772812756.544185,
+      "completed_at": 1772812792.303218,
+      "error": "",
+      "section_text": "{\n  \"contradiction\": \"Neuroscience says athletes need reassurance that shoes amplify their existing power (removing doubt about personal inadequacy), while Behavioral insight reveals they're actually buying shoes to signal competence to others\\u2014meaning the real need is external validation, not internal reassurance about capability.\",\n  \"agent_a\": \"neuroscience\",\n  \"perspective_a\": \"Athletes suffer from performance anxiety and need brands to convince them the shoe removes barriers to their latent ability ('you're already capable; this just helps').\",\n  \"agent_b\": \"behavioral\",\n  \"perspective_b\": \"Athletes don't actually care about personal capability\\u2014they buy shoes primarily as visible identity signals to coaches and peers to prove they're serious enough to invest in specialized gear.\",\n  \"tension\": \"One treats the buyer's doubt as internal (self-doubt about capability) while the other reveals it's actually external (doubt about whether peers recognize their commitment)\\u2014fixing the wrong problem wastes messaging power.\",\n  \"creative_opportunity\": \"Position shoes as 'proof of seriousness' that others will recognize, not as capability-unlocking tech\\u2014reframe from 'this amplifies your power' to 'this proves you know what matters,' turning the purchase itself into the performance signal rather than the shoes as performance tool.\"\n}"
     },
     "synthesizer": {
       "status": "completed",
-      "started_at": 1772812554.3435571,
-      "completed_at": 1772812602.666479,
-      "error": ""
+      "started_at": 1772812756.5452247,
+      "completed_at": 1772812804.7317498,
+      "error": "",
+      "section_text": "{\n  \"facebook\": \"Your coaches already know who invested in the right shoes\\u2014make sure they're looking at you. These aren't for faster running; they're engineered for that explosive plant-and-snap moment only long jumpers understand, the one that separates serious athletes from gym-goers.\",\n  \"instagram\": \"That 0.3-second takeoff explosion? It's where technique meets gear. Sport-specific isn't just better\\u2014it's proof you know what you're doing. Tag yourself in the athlete category.\",\n  \"poster\": \"BUILT FOR THE BOARD. When your peers see these shoes, they see commitment. When you feel them, you feel control.\"\n}"
     }
   }
 }
