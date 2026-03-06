@@ -28,5 +28,7 @@ curl -X POST http://localhost:8000/run \
 
 The `POST /run` response always includes `product_description` and `synthesis`.
 
-- Set `include_sections=true` to return all section content from `core/shared_whiteboard.md`.
+- Set `include_sections=true` to return all section content generated during that run.
 - Set `sections` to return only specific sections (for example: `"sections": ["cultural", "synthesizer"]`).
+
+Runs now use a temporary copy of `core/shared_whiteboard.md`, so the template file stays unchanged across executions.

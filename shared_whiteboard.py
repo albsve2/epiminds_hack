@@ -1,8 +1,11 @@
 import json
 import os
+import shutil
+import tempfile
 import threading
 
-WHITEBOARD_PATH = os.path.join(os.path.dirname(__file__), "core", "shared_whiteboard.md")
+TEMPLATE_WHITEBOARD_PATH = os.path.join(os.path.dirname(__file__), "core", "shared_whiteboard.md")
+_WORKING_WHITEBOARD_PATH = TEMPLATE_WHITEBOARD_PATH
 
 CAMPAIGN = {
     "brand": "Spotify Sverige",
@@ -64,9 +67,40 @@ INSIGHT_AGENTS = ["cultural", "behavioral", "neuroscience", "sociologist", "ling
 _LOCK = threading.RLock()
 
 
+def get_active_whiteboard_path():
+    with _LOCK:
+        return _WORKING_WHITEBOARD_PATH
+
+
+def start_whiteboard_run_copy():
+    """Create and activate a per-run whiteboard copy from the template file."""
+    with _LOCK:
+        core_dir = os.path.dirname(TEMPLATE_WHITEBOARD_PATH)
+        fd, temp_path = tempfile.mkstemp(prefix="shared_whiteboard_run_", suffix=".md", dir=core_dir)
+        os.close(fd)
+        shutil.copyfile(TEMPLATE_WHITEBOARD_PATH, temp_path)
+
+        global _WORKING_WHITEBOARD_PATH
+        _WORKING_WHITEBOARD_PATH = temp_path
+        return temp_path
+
+
+def finish_whiteboard_run_copy(run_copy_path):
+    """Restore template as active file and remove the run copy if it exists."""
+    with _LOCK:
+        global _WORKING_WHITEBOARD_PATH
+        _WORKING_WHITEBOARD_PATH = TEMPLATE_WHITEBOARD_PATH
+
+    if run_copy_path and os.path.exists(run_copy_path):
+        try:
+            os.remove(run_copy_path)
+        except OSError:
+            pass
+
+
 def read_whiteboard():
     with _LOCK:
-        with open(WHITEBOARD_PATH, "r", encoding="utf-8") as f:
+        with open(_WORKING_WHITEBOARD_PATH, "r", encoding="utf-8") as f:
             return f.read()
 
 
@@ -102,6 +136,7 @@ def write_section(agent_name, payload):
     serialized = serialized.strip()
 
     with _LOCK:
+        active_path = _WORKING_WHITEBOARD_PATH
         content = read_whiteboard()
         body_start, end = _locate_section(content, agent_name)
 
@@ -114,7 +149,7 @@ def write_section(agent_name, payload):
             replacement = "\n" + serialized + "\n"
 
         updated = prefix + replacement + suffix
-        with open(WHITEBOARD_PATH, "w", encoding="utf-8") as f:
+        with open(active_path, "w", encoding="utf-8") as f:
             f.write(updated)
 
 
@@ -135,6 +170,11 @@ def parse_json_section(agent_name):
         return parsed
     except Exception:
         return {"raw": raw}
+
+
+def get_sections(names=None):
+    selected = names or list(SECTION_MARKERS.keys())
+    return {name: get_section(name) for name in selected}
 
 
 def get_insights():

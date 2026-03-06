@@ -4,9 +4,6 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from main import run_swarm
-from shared_whiteboard import get_section
-
-
 class RunRequest(BaseModel):
     product_description: str = Field(..., min_length=1)
     timeout_seconds: int = Field(default=240, ge=30, le=1800)
@@ -71,6 +68,7 @@ def run_campaign(payload: RunRequest) -> Dict[str, Any]:
     requested_sections = payload.sections
     if requested_sections or payload.include_sections:
         names = requested_sections or ALL_SECTIONS
-        response["sections"] = {name: get_section(name) for name in names}
+        available = result.get("sections", {})
+        response["sections"] = {name: available.get(name, "") for name in names}
 
     return response
