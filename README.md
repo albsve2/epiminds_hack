@@ -49,3 +49,11 @@ The `POST /run` response always includes `product_description` and `synthesis`.
 - Set `sections` to return only specific sections (for example: `"sections": ["cultural", "synthesizer"]`).
 
 Runs now use a temporary copy of `core/shared_whiteboard.md`, so the template file stays unchanged across executions.
+
+## Agent Availability Toggle
+
+`linguist` is intentionally disabled by default to let you demo resilience when one agent is down.
+
+- Current default: `SWARM_DISABLED_AGENTS=linguist`
+- Re-enable all agents: `SWARM_DISABLED_AGENTS="" uvicorn api:app --host 0.0.0.0 --port 8000`
+- Disable a custom set: `SWARM_DISABLED_AGENTS="linguist,meta" uvicorn api:app --host 0.0.0.0 --port 8000`
