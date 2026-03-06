@@ -6,7 +6,7 @@ from shared_whiteboard import (
     write_section,
     is_done,
 )
-from claude_client import call_claude
+from groq_client import call_groq
 
 AGENT = "cultural"
 SLEEP = 6
@@ -18,7 +18,7 @@ def run():
             already_contributed = bool(get_section(AGENT))
             if not already_contributed:
                 whiteboard_context = read_whiteboard()
-                result = call_claude(
+                result = call_groq(
                     system='You are a cultural anthropologist. Analyze what the product ACTUALLY means symbolically in culture right now — not what the brand thinks it means. Return ONLY raw JSON as a single object: {"insight": "...", "cultural_truth": "...", "what_brand_misses": "..."}',
                     user=f"Campaign: {json.dumps(CAMPAIGN)}\nShared whiteboard context:\n{whiteboard_context[:5000]}\nWhat does this product symbolize culturally right now? What is the brand missing about its cultural moment?"
                 )

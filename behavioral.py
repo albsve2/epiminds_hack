@@ -6,7 +6,7 @@ from shared_whiteboard import (
     write_section,
     is_done,
 )
-from claude_client import call_claude
+from groq_client import call_groq
 
 AGENT = "behavioral"
 SLEEP = 7
@@ -18,7 +18,7 @@ def run():
             already_contributed = bool(get_section(AGENT))
             if not already_contributed:
                 whiteboard_context = read_whiteboard()
-                result = call_claude(
+                result = call_groq(
                     system='You are a behavioral economist. Find where customers say one thing but do another. Identify the gap between stated preference and actual behavior. Return ONLY raw JSON as a single object: {"insight": "...", "stated_behavior": "...", "real_behavior": "...", "why_the_gap": "..."}',
                     user=f"Campaign: {json.dumps(CAMPAIGN)}\nShared whiteboard context:\n{whiteboard_context[:5000]}\nWhere is the gap between what the target audience SAYS and what they actually DO?"
                 )

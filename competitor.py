@@ -6,7 +6,7 @@ from shared_whiteboard import (
     write_section,
     is_done,
 )
-from claude_client import call_claude
+from groq_client import call_groq
 
 AGENT = "competitor"
 SLEEP = 12
@@ -18,7 +18,7 @@ def run():
             already_contributed = bool(get_section(AGENT))
             if not already_contributed:
                 whiteboard_context = read_whiteboard()
-                result = call_claude(
+                result = call_groq(
                     system='You are a competitive intelligence analyst. Map what every competitor owns emotionally and what white space remains unclaimed. Return ONLY raw JSON as a single object: {"insight": "...", "what_competitors_own": "...", "unclaimed_territory": "...", "opportunity": "..."}',
                     user=f"Campaign: {json.dumps(CAMPAIGN)}\nShared whiteboard context:\n{whiteboard_context[:5000]}\nWhat emotional territory do competitors own? What is completely unclaimed that this brand could take?"
                 )

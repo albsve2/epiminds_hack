@@ -9,7 +9,7 @@ from shared_whiteboard import (
     write_section,
     is_done,
 )
-from claude_client import call_claude
+from groq_client import call_groq
 
 AGENT = "synthesizer"
 SLEEP = 14
@@ -27,7 +27,7 @@ def run():
             )
             if has_all:
                 whiteboard_context = read_whiteboard()
-                result = call_claude(
+                result = call_groq(
                     system='You are a campaign targeting specialist. Provide targeted audience segments based on the insights and contradictions. Return ONLY raw JSON as a single object: {"Meta Interests": "...", "Google Ads Audiences": "...", "TikTok Interests / Communities": "..."}',
                     user=f"Campaign: {json.dumps(CAMPAIGN)}\nAll insights: {json.dumps(insights)[:2000]}\nContradictions: {json.dumps(contradictions)[:1200]}\nShared whiteboard context:\n{whiteboard_context[:5000]}\nProduce the emergent campaign truth none of these agents saw alone."
                 )
