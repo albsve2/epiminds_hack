@@ -1,5 +1,22 @@
 # epiminds_hack
 
+## Docker
+
+Build the image:
+
+```bash
+docker build -t epiminds-hack -f dockerfile .
+```
+
+Run the app (FastAPI + frontend dev server):
+
+```bash
+docker run --rm -p 8000:8000 -p 5173:5173 epiminds-hack
+```
+
+- API: `http://localhost:8000`
+- Frontend (Vite dev server): `http://localhost:5173`
+
 ## FastAPI
 
 Start the API server:
