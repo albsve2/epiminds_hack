@@ -6,11 +6,11 @@ lock = Lock()
 
 INITIAL_STATE = {
     "campaign": {
-        "brand": "Spotify Sverige",
-        "problem": "Unga 18-25 använder Spotify men betalar inte för Premium",
-        "current_approach": "3 månader gratis, sen 119 kr/mån",
-        "goal": "Konvertera gratis-användare till betalande",
-        "channels": "TikTok, Instagram"
+        "brand": "Running Shoe Brand (challenger, not Nike/Adidas/HOKA)",
+        "problem": "People aged 25-40 own running shoes but don't run. They intend to start but never do.",
+        "current_approach": "Performance features, speed stats, elite athlete endorsements",
+        "goal": "Get non-runners to take their first run and associate the brand with that moment",
+        "channels": "Instagram, TikTok, YouTube"
     },
     "insights": [],
     "contradictions": [],
@@ -22,7 +22,7 @@ INITIAL_STATE = {
         "sociologist":  {"alive": True},
         "linguist":     {"alive": True},
         "contrarian":   {"alive": True},
-        "competitor":   {"alive": True},
+        "fear":         {"alive": True},
         "synthesizer":  {"alive": True}
     }
 }

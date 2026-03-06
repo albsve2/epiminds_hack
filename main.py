@@ -11,7 +11,7 @@ from agents.neuroscience  import run as neuroscience_run
 from agents.sociologist   import run as sociologist_run
 from agents.linguist      import run as linguist_run
 from agents.contrarian    import run as contrarian_run
-from agents.competitor    import run as competitor_run
+from agents.fear          import run as fear_run
 from agents.contradiction import run as contradiction_run
 from agents.synthesizer   import run as synthesizer_run
 
@@ -68,7 +68,7 @@ if __name__ == "__main__":
     agents = [
         cultural_run, behavioral_run, neuroscience_run,
         sociologist_run, linguist_run, contrarian_run,
-        competitor_run, contradiction_run, synthesizer_run,
+        fear_run, contradiction_run, synthesizer_run,
         monitor
     ]
 
