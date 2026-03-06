@@ -45,6 +45,18 @@
 
 ---
 
+# Meta (Facebook & Instagram) Insights
+<!-- START_AGENT_META_INSIGHTS -->
+<!-- END_AGENT_META_INSIGHTS -->
+
+---
+
+# YouTube & TikTok Insights
+<!-- START_AGENT_YOUTUBE_TIKTOK_INSIGHTS -->
+<!-- END_AGENT_YOUTUBE_TIKTOK_INSIGHTS -->
+
+---
+
 # Contradiction Insights
 
 <!-- START_AGENT_CONTRADICTION_INSIGHTS -->

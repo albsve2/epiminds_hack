@@ -19,6 +19,8 @@ from agents.sociologist import run as sociologist_run
 from agents.linguist import run as linguist_run
 from agents.competitor import run as contrarian_run
 from agents.contrarian import run as fear_run
+from agents.meta import run as meta_run
+from agents.youtube_tiktok import run as youtube_tiktok_run
 from agents.contradiction import run as contradiction_run
 from agents.synthesizer import run as synthesizer_run
 
@@ -30,7 +32,7 @@ def monitor():
         synthesis = get_synthesis()
         print(f"\n{'='*50}")
         print(f"  Brand         : {CAMPAIGN['brand']}")
-        print(f"  Insights      : {len(insights)}/7")
+        print(f"  Insights      : {len(insights)}/9")
         print(f"  Contradictions: {len(contradictions)}")
         print(f"  Synthesis     : {'YES ✨' if synthesis else 'thinking...'}")
         print(f"{'='*50}")
@@ -70,6 +72,8 @@ if __name__ == "__main__":
         linguist_run,
         contrarian_run,
         fear_run,
+        meta_run,
+        youtube_tiktok_run,
         contradiction_run,
         synthesizer_run,
         monitor,

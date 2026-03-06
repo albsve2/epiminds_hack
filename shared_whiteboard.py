@@ -41,6 +41,14 @@ SECTION_MARKERS = {
         "<!-- START_AGENT_FEAR_INSIGHTS -->",
         "<!-- END_AGENT_FEAR_INSIGHTS -->",
     ),
+    "meta": (
+        "<!-- START_AGENT_META_INSIGHTS -->",
+        "<!-- END_AGENT_META_INSIGHTS -->",
+    ),
+    "youtube_tiktok": (
+        "<!-- START_AGENT_YOUTUBE_TIKTOK_INSIGHTS -->",
+        "<!-- END_AGENT_YOUTUBE_TIKTOK_INSIGHTS -->",
+    ),
     "contradiction": (
         "<!-- START_AGENT_CONTRADICTION_INSIGHTS -->",
         "<!-- END_AGENT_CONTRADICTION_INSIGHTS -->",
@@ -51,7 +59,7 @@ SECTION_MARKERS = {
     ),
 }
 
-INSIGHT_AGENTS = ["cultural", "behavioral", "neuroscience", "sociologist", "linguist", "contrarian", "fear"]
+INSIGHT_AGENTS = ["cultural", "behavioral", "neuroscience", "sociologist", "linguist", "contrarian", "fear", "meta", "youtube_tiktok"]
 
 _LOCK = threading.RLock()
 
