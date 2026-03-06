@@ -28,6 +28,7 @@ const AGENT_ORDER = [
   "fear",
   "meta",
   "youtube_tiktok",
+  "video_script",
   "contradiction",
   "synthesizer",
 ] as const;
@@ -42,6 +43,7 @@ const AGENT_LABELS: Record<string, string> = {
   fear: "Fear",
   meta: "Meta",
   youtube_tiktok: "YouTube/TikTok",
+  video_script: "1-Min Video Script",
   contradiction: "Contradiction",
   synthesizer: "Synthesizer",
 };

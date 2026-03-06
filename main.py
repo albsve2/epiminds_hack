@@ -4,6 +4,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import json
 import threading, time
 from shared_whiteboard import (
+    INSIGHT_AGENTS,
     get_contradictions,
     get_insights,
     get_product_description,
@@ -28,6 +29,7 @@ from agents.competitor import run as contrarian_run
 from agents.contrarian import run as fear_run
 from agents.meta import run as meta_run
 from agents.youtube_tiktok import run as youtube_tiktok_run
+from agents.video_script import run as video_script_run
 from agents.contradiction import run as contradiction_run
 from agents.synthesizer import run as synthesizer_run
 
@@ -59,6 +61,7 @@ AGENT_ORDER = [
     "fear",
     "meta",
     "youtube_tiktok",
+    "video_script",
     "contradiction",
     "synthesizer",
 ]
@@ -173,6 +176,7 @@ def get_run_status_snapshot():
         }
 
 def monitor():
+    expected_insights = len(INSIGHT_AGENTS)
     while not is_done():
         time.sleep(5)
         insights = get_insights()
@@ -181,7 +185,7 @@ def monitor():
         product_description = get_product_description()
         print(f"\n{'='*50}")
         print(f"  Product       : {product_description[:80]}")
-        print(f"  Insights      : {len(insights)}/9")
+        print(f"  Insights      : {len(insights)}/{expected_insights}")
         print(f"  Contradictions: {len(contradictions)}")
         print(f"  Synthesis     : {'YES ✨' if synthesis else 'thinking...'}")
         print(f"{'='*50}")
@@ -236,6 +240,7 @@ def run_swarm(product_description=None, timeout_seconds=240):
                 ("fear", fear_run),
                 ("meta", meta_run),
                 ("youtube_tiktok", youtube_tiktok_run),
+                ("video_script", video_script_run),
                 ("contradiction", contradiction_run),
                 ("synthesizer", synthesizer_run),
             ]

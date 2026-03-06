@@ -31,19 +31,20 @@ The system consists of two primary components:
 ### 4. LLM Client (`claude_client.py`)
 - A lightweight wrapper around the `anthropic` Python SDK.
 - Handles interactions with the **Claude** models (specifically `claude-haiku-4-5-20251001`), including stripping markdown artifacts from LLM responses and enforcing rigid JSON structures.
+- Supports both strict JSON parsing for structured agents and plain-text passthrough for direct script outputs.
 
 ### 5. Agents (`agents/`)
 The AI agents are implemented as long-running threads that poll the state of the whiteboard. They generally sleep, read the state, perform an LLM call when their criteria are met, and write their results back to the board.
 
 There are three tiers of agents:
-1. **Insight Agents (9 Agents)**: 
-   - These agents act as independent domain experts (`behavioral`, `cultural`, `neuroscience`, `sociologist`, `linguist`, `competitor/contrarian`, `fear`, `meta`, `youtube_tiktok`).
+1. **Insight Agents (10 Agents)**: 
+   - These agents act as independent domain experts (`behavioral`, `cultural`, `neuroscience`, `sociologist`, `linguist`, `competitor/contrarian`, `fear`, `meta`, `youtube_tiktok`, `video_script`).
    - They execute concurrently as soon as the swarm is launched to provide multidisciplinary observations.
 2. **Contradiction Agent**: 
    - A secondary-level agent that observes the outputs of the Insight Agents to extract conceptual conflicts or paradoxes.
 3. **Synthesizer Agent**: 
    - The final stage of the application.
-   - It polls the whiteboard state and waits until all 9 Insight Agents and the Contradiction Agent have finished contributing.
+   - It polls the whiteboard state and waits until all 10 Insight Agents and the Contradiction Agent have finished contributing.
    - It then leverages all the accumulated context to generate the final creative briefs for Facebook, Instagram, and a visual poster.
    - Once the Synthesizer writes its result, `is_done()` is evaluated as true, resulting in the successful completion of the global run loop.
 
@@ -51,8 +52,8 @@ There are three tiers of agents:
 
 1. **Initialization:** The user submits a product description via `POST /run` (or the CLI).
 2. **Setup:** The orchestrator creates a temporary copy of the shared whiteboard markdown and overrides the global workspace.
-3. **Startup:** Threads are spawned for all 11 agents simultaneously.
-4. **Execution Stage 1 (Insights):** The 9 insight agents independently query Claude and write their JSON conclusions into their respective designated sections in the whiteboard file.
+3. **Startup:** Threads are spawned for all 12 agents simultaneously.
+4. **Execution Stage 1 (Insights):** The 10 insight agents independently query Claude and write their conclusions into their respective designated sections in the whiteboard file.
 5. **Execution Stage 2 (Contradiction):** The contradiction agent analyzes the findings (potentially while Stage 1 is still ongoing or wrapping up, depending on its internal logic) and reports conflicting viewpoints.
 6. **Execution Stage 3 (Synthesis):** The synthesizer detects that all prerequisite sections are populated with JSON payloads. It reads the whole board, invokes Claude one last time to produce the marketing briefs, and writes its output out.
 7. **Cleanup:** The main run loop detects that the `is_done()` condition is met. Threads are joined, results are gathered, and the temporary whiteboard file is destroyed. The API returns the payload.

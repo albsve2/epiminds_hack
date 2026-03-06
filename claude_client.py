@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 load_dotenv()
 client = Anthropic()
 
-def call_claude(system, user, max_tokens=1200):
+def call_claude(system, user, max_tokens=1200, parse_json=True):
     resp = client.messages.create(
         model="claude-haiku-4-5-20251001",
         max_tokens=max_tokens,
@@ -17,7 +17,12 @@ def call_claude(system, user, max_tokens=1200):
         text = text.split("```")[1]
         if text.startswith("json"):
             text = text[4:]
-    result = json.loads(text.strip())
+
+    cleaned = text.strip()
+    if not parse_json:
+        return cleaned
+
+    result = json.loads(cleaned)
     if isinstance(result, list):
         result = result[0]
     return result

@@ -39,7 +39,7 @@ curl -X POST http://localhost:8000/run \
 	-d '{
 		"product_description": "A music streaming app used by young adults in Sweden where many stay on free tier instead of paying for premium",
 		"timeout_seconds": 240,
-		"sections": ["cultural", "contradiction", "synthesizer"]
+		"sections": ["cultural", "video_script", "contradiction", "synthesizer"]
 	}'
 ```
 

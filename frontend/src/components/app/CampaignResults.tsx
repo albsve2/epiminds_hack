@@ -93,6 +93,8 @@ const CampaignResults = ({ idea, result }: { idea: string; result: CampaignRespo
     },
   ] as const;
 
+  const oneMinuteScript = toDisplayText(result?.sections?.video_script).trim();
+
   return (
     <div className="space-y-8">
       <div className="text-center">
@@ -189,6 +191,28 @@ const CampaignResults = ({ idea, result }: { idea: string; result: CampaignRespo
                     </section>
                   );
                 })}
+              </CardContent>
+            </Card>
+
+            <Card className="overflow-hidden border border-emerald-200/80 bg-gradient-to-b from-emerald-50 via-white to-white shadow-lg shadow-emerald-100/70 lg:col-span-2">
+              <div className="h-2 bg-gradient-to-r from-emerald-600 via-lime-500 to-emerald-300" />
+              <CardHeader className="pb-4 border-b border-emerald-100">
+                <div className="flex items-center gap-4">
+                  <div className="h-12 w-12 rounded-full bg-emerald-600 text-white grid place-items-center text-xl font-bold">
+                    60
+                  </div>
+                  <div>
+                    <CardTitle className="text-xl text-emerald-900 font-serif">1-Minute Video Script</CardTitle>
+                    <p className="text-sm text-emerald-700/80">Generated ad-ready voiceover script</p>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent className="p-6">
+                <section className="rounded-xl border border-emerald-100 bg-white p-5 shadow-sm">
+                  <p className="text-sm leading-relaxed whitespace-pre-wrap text-slate-700">
+                    {oneMinuteScript || "No script returned for this run."}
+                  </p>
+                </section>
               </CardContent>
             </Card>
           </div>
