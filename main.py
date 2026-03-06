@@ -63,13 +63,7 @@ def print_final_result():
 
 
 def _campaign_snapshot():
-    return {
-        "brand": CAMPAIGN.get("brand", ""),
-        "problem": CAMPAIGN.get("problem", ""),
-        "current_approach": CAMPAIGN.get("current_approach", ""),
-        "goal": CAMPAIGN.get("goal", ""),
-        "channels": CAMPAIGN.get("channels", ""),
-    }
+    return dict(CAMPAIGN)
 
 
 def run_swarm(campaign=None, timeout_seconds=240):
@@ -78,6 +72,8 @@ def run_swarm(campaign=None, timeout_seconds=240):
         original_campaign = _campaign_snapshot()
         try:
             if campaign:
+                # Replace the full campaign payload so agents only receive requested fields.
+                CAMPAIGN.clear()
                 CAMPAIGN.update({k: v for k, v in campaign.items() if v is not None})
 
             reset_agent_sections()
@@ -115,6 +111,7 @@ def run_swarm(campaign=None, timeout_seconds=240):
                 "synthesis": get_synthesis(),
             }
         finally:
+            CAMPAIGN.clear()
             CAMPAIGN.update(original_campaign)
 
 if __name__ == "__main__":

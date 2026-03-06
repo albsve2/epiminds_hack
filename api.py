@@ -1,4 +1,4 @@
-from typing import Any, Dict
+from typing import Any, Dict, Literal
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
@@ -7,21 +7,43 @@ from main import run_swarm
 from shared_whiteboard import get_section
 
 
-class CampaignRequest(BaseModel):
-    brand: str = Field(..., min_length=1)
-    problem: str = Field(..., min_length=1)
-    current_approach: str = ""
-    goal: str = ""
-    channels: str = ""
-
-
 class RunRequest(BaseModel):
-    campaign: CampaignRequest
+    product_description: str = Field(..., min_length=1)
     timeout_seconds: int = Field(default=240, ge=30, le=1800)
     include_sections: bool = Field(default=False)
+    sections: list[
+        Literal[
+            "cultural",
+            "behavioral",
+            "neuroscience",
+            "sociologist",
+            "linguist",
+            "contrarian",
+            "fear",
+            "meta",
+            "youtube_tiktok",
+            "contradiction",
+            "synthesizer",
+        ]
+    ] | None = None
 
 
 app = FastAPI(title="SwarmInsight API", version="1.0.0")
+
+
+ALL_SECTIONS = [
+    "cultural",
+    "behavioral",
+    "neuroscience",
+    "sociologist",
+    "linguist",
+    "contrarian",
+    "fear",
+    "meta",
+    "youtube_tiktok",
+    "contradiction",
+    "synthesizer",
+]
 
 
 @app.get("/health")
@@ -33,7 +55,7 @@ def health() -> Dict[str, str]:
 def run_campaign(payload: RunRequest) -> Dict[str, Any]:
     try:
         result = run_swarm(
-            campaign=payload.campaign.model_dump(),
+            campaign={"product_description": payload.product_description},
             timeout_seconds=payload.timeout_seconds,
         )
     except TimeoutError as exc:
@@ -42,23 +64,13 @@ def run_campaign(payload: RunRequest) -> Dict[str, Any]:
         raise HTTPException(status_code=500, detail=f"Swarm run failed: {exc}") from exc
 
     response: Dict[str, Any] = {
-        "campaign": result["campaign"],
+        "product_description": payload.product_description,
         "synthesis": result["synthesis"],
     }
 
-    if payload.include_sections:
-        response["sections"] = {
-            "cultural": get_section("cultural"),
-            "behavioral": get_section("behavioral"),
-            "neuroscience": get_section("neuroscience"),
-            "sociologist": get_section("sociologist"),
-            "linguist": get_section("linguist"),
-            "contrarian": get_section("contrarian"),
-            "fear": get_section("fear"),
-            "meta": get_section("meta"),
-            "youtube_tiktok": get_section("youtube_tiktok"),
-            "contradiction": get_section("contradiction"),
-            "synthesizer": get_section("synthesizer"),
-        }
+    requested_sections = payload.sections
+    if requested_sections or payload.include_sections:
+        names = requested_sections or ALL_SECTIONS
+        response["sections"] = {name: get_section(name) for name in names}
 
     return response
