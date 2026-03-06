@@ -3,14 +3,15 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 import threading, time
 from shared_whiteboard import (
-    CAMPAIGN,
     get_contradictions,
     get_insights,
+    get_product_description,
     get_sections,
     get_synthesis,
     finish_whiteboard_run_copy,
     is_done,
     reset_agent_sections,
+    set_product_description,
     start_whiteboard_run_copy,
 )
 
@@ -36,8 +37,9 @@ def monitor():
         insights = get_insights()
         contradictions = get_contradictions()
         synthesis = get_synthesis()
+        product_description = get_product_description()
         print(f"\n{'='*50}")
-        print(f"  Brand         : {CAMPAIGN['brand']}")
+        print(f"  Product       : {product_description[:80]}")
         print(f"  Insights      : {len(insights)}/9")
         print(f"  Contradictions: {len(contradictions)}")
         print(f"  Synthesis     : {'YES ✨' if synthesis else 'thinking...'}")
@@ -45,12 +47,13 @@ def monitor():
 
 def print_final_result(synthesis):
     s = synthesis or {}
-    c = CAMPAIGN
+    product_description = get_product_description()
 
     print("\n")
     print("█" * 60)
-    print(f"  ✨  SWARMINSIGHT — {c['brand'].upper()}")
+    print("  ✨  SWARMINSIGHT")
     print("█" * 60)
+    print(f"  Product: {product_description}")
 
     print(f"\n  CREATIVE BRIEFS")
     print(f"  {'─'*54}")
@@ -65,20 +68,18 @@ def print_final_result(synthesis):
     print(f"\n{'█'*60}\n")
 
 
-def _campaign_snapshot():
-    return dict(CAMPAIGN)
+def _product_description_snapshot():
+    return get_product_description()
 
 
-def run_swarm(campaign=None, timeout_seconds=240):
-    # The whiteboard and campaign are global shared state, so runs are serialized.
+def run_swarm(product_description=None, timeout_seconds=240):
+    # The whiteboard and product description are global shared state, so runs are serialized.
     with _RUN_LOCK:
         run_copy_path = None
-        original_campaign = _campaign_snapshot()
+        original_product_description = _product_description_snapshot()
         try:
-            if campaign:
-                # Replace the full campaign payload so agents only receive requested fields.
-                CAMPAIGN.clear()
-                CAMPAIGN.update({k: v for k, v in campaign.items() if v is not None})
+            if product_description:
+                set_product_description(product_description)
 
             run_copy_path = start_whiteboard_run_copy()
             reset_agent_sections()
@@ -114,21 +115,19 @@ def run_swarm(campaign=None, timeout_seconds=240):
                 t.join()
 
             return {
-                "campaign": _campaign_snapshot(),
+                "product_description": _product_description_snapshot(),
                 "insights": get_insights(),
                 "contradictions": get_contradictions(),
                 "synthesis": get_synthesis(),
                 "sections": get_sections(),
             }
         finally:
-            CAMPAIGN.clear()
-            CAMPAIGN.update(original_campaign)
+            set_product_description(original_product_description)
             finish_whiteboard_run_copy(run_copy_path)
 
 if __name__ == "__main__":
     print("🚀 SwarmInsight starting...")
-    print(f"🎯 Brand  : {CAMPAIGN['brand']}")
-    print(f"❓ Problem: {CAMPAIGN['problem']}\n")
+    print(f"🧾 Product: {get_product_description()}\n")
 
     # Start a monitor in CLI mode for live progress logs.
     threading.Thread(target=monitor, daemon=True).start()

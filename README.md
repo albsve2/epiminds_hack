@@ -14,7 +14,7 @@ Health check:
 curl http://localhost:8000/health
 ```
 
-Run a campaign:
+Run product-description analysis:
 
 ```bash
 curl -X POST http://localhost:8000/run \

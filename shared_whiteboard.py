@@ -7,13 +7,10 @@ import threading
 TEMPLATE_WHITEBOARD_PATH = os.path.join(os.path.dirname(__file__), "core", "shared_whiteboard.md")
 _WORKING_WHITEBOARD_PATH = TEMPLATE_WHITEBOARD_PATH
 
-CAMPAIGN = {
-    "brand": "Spotify Sverige",
-    "problem": "Unga 18-25 anvander Spotify men betalar inte for Premium",
-    "current_approach": "3 manader gratis, sen 119 kr/man",
-    "goal": "Konvertera gratis-anvandare till betalande",
-    "channels": "TikTok, Instagram",
-}
+PRODUCT_DESCRIPTION = (
+    "A music streaming app used by young adults in Sweden where many stay on free tier "
+    "instead of paying for premium"
+)
 
 SECTION_MARKERS = {
     "cultural": (
@@ -70,6 +67,17 @@ _LOCK = threading.RLock()
 def get_active_whiteboard_path():
     with _LOCK:
         return _WORKING_WHITEBOARD_PATH
+
+
+def get_product_description():
+    with _LOCK:
+        return PRODUCT_DESCRIPTION
+
+
+def set_product_description(value):
+    global PRODUCT_DESCRIPTION
+    with _LOCK:
+        PRODUCT_DESCRIPTION = value
 
 
 def start_whiteboard_run_copy():

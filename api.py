@@ -52,7 +52,7 @@ def health() -> Dict[str, str]:
 def run_campaign(payload: RunRequest) -> Dict[str, Any]:
     try:
         result = run_swarm(
-            campaign={"product_description": payload.product_description},
+            product_description=payload.product_description,
             timeout_seconds=payload.timeout_seconds,
         )
     except TimeoutError as exc:

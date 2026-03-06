@@ -1,6 +1,6 @@
 import time, json
 from shared_whiteboard import (
-    CAMPAIGN,
+    get_product_description,
     INSIGHT_AGENTS,
     get_contradictions,
     get_insights,
@@ -28,8 +28,8 @@ def run():
             if has_all:
                 whiteboard_context = read_whiteboard()
                 result = call_claude(
-                    system='You are a senior campaign strategist. Synthesize all insights into three short, ready-to-brief creative outputs — one per channel (Facebook, Instagram, Poster). Be concrete and specific. No clichés, no "high quality", no "adults 18-65". Every word must earn its place. Return ONLY raw JSON as a single object: {"facebook": "...", "instagram": "...", "poster": "..."}',
-                    user=f"Campaign: {json.dumps(CAMPAIGN)}\nAll insights: {json.dumps(insights)[:2000]}\nContradictions: {json.dumps(contradictions)[:1200]}\nShared whiteboard context:\n{whiteboard_context[:5000]}\nSynthesize into three concrete, channel-specific creative briefs. No generic language."
+                    system='You are a senior product marketing strategist. Synthesize all insights into three short, ready-to-brief creative outputs — one per channel (Facebook, Instagram, Poster). Be concrete and specific. No clichés, no "high quality", no "adults 18-65". Every word must earn its place. Return ONLY raw JSON as a single object: {"facebook": "...", "instagram": "...", "poster": "..."}',
+                    user=f"Product description: {get_product_description()}\nAll insights: {json.dumps(insights)[:2000]}\nContradictions: {json.dumps(contradictions)[:1200]}\nShared whiteboard context:\n{whiteboard_context[:5000]}\nSynthesize into three concrete, channel-specific creative briefs. No generic language."
                 )
                 write_section(AGENT, result)
                 print(f"\n✨ [{AGENT}] SYNTHESIS COMPLETE")
