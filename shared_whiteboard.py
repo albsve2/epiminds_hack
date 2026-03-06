@@ -13,25 +13,37 @@ CAMPAIGN = {
 }
 
 SECTION_MARKERS = {
-    "competitor": (
-        "<!-- START_AGENT_COMPETITOR_INSIGHTS -->",
-        "<!-- END_AGENT_COMPETITOR_INSIGHTS -->",
+    "cultural": (
+        "<!-- START_AGENT_CULTURAL_INSIGHTS -->",
+        "<!-- END_AGENT_CULTURAL_INSIGHTS -->",
     ),
     "behavioral": (
         "<!-- START_AGENT_BEHAVIORAL_INSIGHTS -->",
         "<!-- END_AGENT_BEHAVIORAL_INSIGHTS -->",
     ),
-    "contradiction": (
-        "<!-- START_AGENT_CONTRADICTION_INSIGHTS -->",
-        "<!-- END_AGENT_CONTRADICTION_INSIGHTS -->",
+    "neuroscience": (
+        "<!-- START_AGENT_NEUROSCIENCE_INSIGHTS -->",
+        "<!-- END_AGENT_NEUROSCIENCE_INSIGHTS -->",
+    ),
+    "sociologist": (
+        "<!-- START_AGENT_SOCIOLOGIST_INSIGHTS -->",
+        "<!-- END_AGENT_SOCIOLOGIST_INSIGHTS -->",
+    ),
+    "linguist": (
+        "<!-- START_AGENT_LINGUIST_INSIGHTS -->",
+        "<!-- END_AGENT_LINGUIST_INSIGHTS -->",
     ),
     "contrarian": (
         "<!-- START_AGENT_CONTRARIAN_INSIGHTS -->",
         "<!-- END_AGENT_CONTRARIAN_INSIGHTS -->",
     ),
-    "cultural": (
-        "<!-- START_AGENT_CULTURAL_INSIGHTS -->",
-        "<!-- END_AGENT_CULTURAL_INSIGHTS -->",
+    "fear": (
+        "<!-- START_AGENT_FEAR_INSIGHTS -->",
+        "<!-- END_AGENT_FEAR_INSIGHTS -->",
+    ),
+    "contradiction": (
+        "<!-- START_AGENT_CONTRADICTION_INSIGHTS -->",
+        "<!-- END_AGENT_CONTRADICTION_INSIGHTS -->",
     ),
     "synthesizer": (
         "<!-- START_AGENT_SYNTHESIZER_INSIGHTS -->",
@@ -39,7 +51,7 @@ SECTION_MARKERS = {
     ),
 }
 
-INSIGHT_AGENTS = ["competitor", "behavioral", "contrarian", "cultural"]
+INSIGHT_AGENTS = ["cultural", "behavioral", "neuroscience", "sociologist", "linguist", "contrarian", "fear"]
 
 _LOCK = threading.RLock()
 

@@ -28,8 +28,8 @@ def run():
             if has_all:
                 whiteboard_context = read_whiteboard()
                 result = call_claude(
-                    system='You are a campaign targeting specialist. Provide targeted audience segments based on the insights and contradictions. Return ONLY raw JSON as a single object: {"Meta Interests": "...", "Google Ads Audiences": "...", "TikTok Interests / Communities": "..."}',
-                    user=f"Campaign: {json.dumps(CAMPAIGN)}\nAll insights: {json.dumps(insights)[:2000]}\nContradictions: {json.dumps(contradictions)[:1200]}\nShared whiteboard context:\n{whiteboard_context[:5000]}\nProduce the emergent campaign truth none of these agents saw alone."
+                    system='You are a senior campaign strategist. Synthesize all insights into three short, ready-to-brief creative outputs — one per channel (Facebook, Instagram, Poster). Be concrete and specific. No clichés, no "high quality", no "adults 18-65". Every word must earn its place. Return ONLY raw JSON as a single object: {"facebook": "...", "instagram": "...", "poster": "..."}',
+                    user=f"Campaign: {json.dumps(CAMPAIGN)}\nAll insights: {json.dumps(insights)[:2000]}\nContradictions: {json.dumps(contradictions)[:1200]}\nShared whiteboard context:\n{whiteboard_context[:5000]}\nSynthesize into three concrete, channel-specific creative briefs. No generic language."
                 )
                 write_section(AGENT, result)
                 print(f"\n✨ [{AGENT}] SYNTHESIS COMPLETE")

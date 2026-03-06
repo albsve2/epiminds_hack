@@ -2,17 +2,46 @@
 
 ---
 
-# Competitor Insights
-
-<!-- START_AGENT_COMPETITOR_INSIGHTS -->
-<!-- END_AGENT_COMPETITOR_INSIGHTS -->
+# Cultural Insights
+<!-- START_AGENT_CULTURAL_INSIGHTS -->
+<!-- END_AGENT_CULTURAL_INSIGHTS -->
 
 ---
 
-# Behavorial Agent
+# Behavioral Agent
 
 <!-- START_AGENT_BEHAVIORAL_INSIGHTS -->
 <!-- END_AGENT_BEHAVIORAL_INSIGHTS -->
+
+---
+
+# Neuroscience Insights
+<!-- START_AGENT_NEUROSCIENCE_INSIGHTS -->
+<!-- END_AGENT_NEUROSCIENCE_INSIGHTS -->
+
+---
+
+# Sociologist Insights
+<!-- START_AGENT_SOCIOLOGIST_INSIGHTS -->
+<!-- END_AGENT_SOCIOLOGIST_INSIGHTS -->
+
+---
+
+# Linguist Insights
+<!-- START_AGENT_LINGUIST_INSIGHTS -->
+<!-- END_AGENT_LINGUIST_INSIGHTS -->
+
+---
+
+# Contrarian Insights
+<!-- START_AGENT_CONTRARIAN_INSIGHTS -->
+<!-- END_AGENT_CONTRARIAN_INSIGHTS -->
+
+---
+
+# Fear Insights
+<!-- START_AGENT_FEAR_INSIGHTS -->
+<!-- END_AGENT_FEAR_INSIGHTS -->
 
 ---
 
@@ -23,18 +52,6 @@
 
 ---
 
-# Contrarian Insights
-<!-- START_AGENT_CONTRARIAN_INSIGHTS -->
-<!-- END_AGENT_CONTRARIAN_INSIGHTS -->
-
----
-
-# Cultural Insights
-<!-- START_AGENT_CULTURAL_INSIGHTS -->
-<!-- END_AGENT_CULTURAL_INSIGHTS -->
-
----
-
-# Target Interests
+# Creative Briefs
 <!-- START_AGENT_SYNTHESIZER_INSIGHTS -->
 <!-- END_AGENT_SYNTHESIZER_INSIGHTS -->

@@ -12,12 +12,15 @@ from shared_whiteboard import (
 )
 
 # import all agents
-from cultural import run as cultural_run
-from behavioral import run as behavioral_run
-from contrarian import run as contrarian_run
-from competitor import run as competitor_run
-from contradiction import run as contradiction_run
-from synthesizer import run as synthesizer_run
+from agents.cultural import run as cultural_run
+from agents.behavioral import run as behavioral_run
+from agents.neuroscience import run as neuroscience_run
+from agents.sociologist import run as sociologist_run
+from agents.linguist import run as linguist_run
+from agents.competitor import run as contrarian_run
+from agents.contrarian import run as fear_run
+from agents.contradiction import run as contradiction_run
+from agents.synthesizer import run as synthesizer_run
 
 def monitor():
     while not is_done():
@@ -27,7 +30,7 @@ def monitor():
         synthesis = get_synthesis()
         print(f"\n{'='*50}")
         print(f"  Brand         : {CAMPAIGN['brand']}")
-        print(f"  Insights      : {len(insights)}/4")
+        print(f"  Insights      : {len(insights)}/7")
         print(f"  Contradictions: {len(contradictions)}")
         print(f"  Synthesis     : {'YES ✨' if synthesis else 'thinking...'}")
         print(f"{'='*50}")
@@ -41,13 +44,13 @@ def print_final_result():
     print(f"  ✨  SWARMINSIGHT — {c['brand'].upper()}")
     print("█" * 60)
 
-    print(f"\n  TARGET INTERESTS")
+    print(f"\n  CREATIVE BRIEFS")
     print(f"  {'─'*54}")
     if not isinstance(s, dict):
         print(f"  {s}")
     else:
-        for key in ["Meta Interests", "Google Ads Audiences", "TikTok Interests / Communities"]:
-            print(f"\n  {key}")
+        for key in ["facebook", "instagram", "poster"]:
+            print(f"\n  {key.upper()}")
             print(f"  {'·'*54}")
             print(f"  {s.get(key, 'N/A')}")
 
@@ -62,8 +65,11 @@ if __name__ == "__main__":
     agents = [
         cultural_run,
         behavioral_run,
+        neuroscience_run,
+        sociologist_run,
+        linguist_run,
         contrarian_run,
-        competitor_run,
+        fear_run,
         contradiction_run,
         synthesizer_run,
         monitor,
