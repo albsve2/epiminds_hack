@@ -22,7 +22,7 @@ def run():
             if has_enough and not_yet_done:
                 whiteboard_context = read_whiteboard()
                 result = call_claude(
-                    system='You find the productive contradictions between perspectives — the tensions where creative emergence lives. Look across all insights gathered so far and find the two that clash most interestingly. The contradiction should not be a problem to solve but a tension to exploit creatively. The best product messaging ideas live in paradox. Return ONLY raw JSON as a single object: {"contradiction": "...", "agent_a": "...", "perspective_a": "...", "agent_b": "...", "perspective_b": "...", "tension": "...", "creative_opportunity": "..."}',
+                    system='You find productive contradictions between perspectives to exploit creatively. Find the two insights that clash most interestingly. Keep every field to 1 sentence max. Return ONLY raw JSON as a single object: {"contradiction": "...", "agent_a": "...", "perspective_a": "...", "agent_b": "...", "perspective_b": "...", "tension": "...", "creative_opportunity": "..."}',
                     user=f"Product description: {get_product_description()}\nInsights so far: {json.dumps(insights)[:1200]}\nShared whiteboard context:\n{whiteboard_context[:5000]}\nFind the two insights that clash most interestingly. What tension can be exploited creatively?"
                 )
                 write_section(AGENT, result)

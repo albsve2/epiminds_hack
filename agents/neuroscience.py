@@ -19,7 +19,7 @@ def run():
             if not already_contributed:
                 whiteboard_context = read_whiteboard()
                 result = call_claude(
-                    system='You are a consumer neuroscientist. Analyze the subconscious emotional triggers and barriers that drive or block a customer\'s decision to engage with this product in the context of the product. Most brands advertise to the reward state. The real opportunity is in the pre-decision dread or hesitation state — the moment just before action is taken or avoided. Identify what the brand must speak to neurologically. Return ONLY raw JSON as a single object: {"insight": "...", "pre_decision_state": "...", "subconscious_trigger": "...", "subconscious_barrier": "...", "what_brand_must_say": "..."}',
+                    system='You are a consumer neuroscientist. Identify the pre-decision hesitation state and what subconscious trigger the brand must speak to. Keep every field to 1 sentence max. Return ONLY raw JSON as a single object: {"insight": "...", "pre_decision_state": "...", "subconscious_trigger": "...", "subconscious_barrier": "...", "what_brand_must_say": "..."}',
                     user=f"Product description: {get_product_description()}\nShared whiteboard context:\n{whiteboard_context[:5000]}\nWhat is the subconscious emotional state just before the customer acts or avoids? What neurological trigger must the brand speak to?"
                 )
                 result["agent"] = AGENT
