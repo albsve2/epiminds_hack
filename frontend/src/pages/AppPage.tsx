@@ -7,23 +7,61 @@ import { useNavigate } from "react-router-dom";
 
 type AppState = "onboarding" | "loading" | "results";
 
+type CampaignRunResponse = {
+  product_description: string;
+  synthesis: string;
+  sections?: Record<string, string>;
+};
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000";
+
 const AppPage = () => {
   const [state, setState] = useState<AppState>("onboarding");
   const [idea, setIdea] = useState("");
   const [submittedIdea, setSubmittedIdea] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [campaignResult, setCampaignResult] = useState<CampaignRunResponse | null>(null);
   const navigate = useNavigate();
 
-  const handleSubmit = () => {
-    if (!idea.trim()) return;
-    setSubmittedIdea(idea.trim());
+  const handleSubmit = async () => {
+    const trimmedIdea = idea.trim();
+    if (!trimmedIdea) return;
+
+    setErrorMessage("");
+    setSubmittedIdea(trimmedIdea);
     setState("loading");
-    // Simulate agent processing
-    setTimeout(() => setState("results"), 4500);
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/run`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          product_description: trimmedIdea,
+          include_sections: true,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Request failed with status ${response.status}`);
+      }
+
+      const data: CampaignRunResponse = await response.json();
+      setCampaignResult(data);
+      setState("results");
+    } catch (error) {
+      console.error("Failed to run campaign:", error);
+      setErrorMessage("Couldn't run your campaign right now. Please try again.");
+      setState("onboarding");
+    }
   };
 
   const handleReset = () => {
     setIdea("");
     setSubmittedIdea("");
+    setErrorMessage("");
+    setCampaignResult(null);
     setState("onboarding");
   };
 
@@ -92,13 +130,16 @@ const AppPage = () => {
                 >
                   Stick it on the canvas 📌
                 </Button>
+                {errorMessage && (
+                  <p className="text-sm text-red-700">{errorMessage}</p>
+                )}
               </div>
             </div>
           )}
 
           {state === "loading" && <TeddyBearLoader />}
 
-          {state === "results" && <CampaignResults idea={submittedIdea} />}
+          {state === "results" && <CampaignResults idea={submittedIdea} result={campaignResult} />}
         </div>
       </div>
     </div>
