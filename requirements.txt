@@ -1,5 +1,4 @@
-anthropic
-python-dotenv
-fastapi
-uvicorn
-flask
+anthropic==0.84.0
+python-dotenv==1.2.2
+fastapi==0.135.1
+uvicorn==0.41.0
