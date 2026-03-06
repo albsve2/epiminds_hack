@@ -1,28 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-const cardColors = [
-  "bg-postit-coral",
-  "bg-postit-sage",
-  "bg-postit-blue",
-  "bg-postit-yellow",
-];
-
 type CampaignResponse = {
   synthesis: unknown;
   sections?: Record<string, unknown>;
-};
-
-const sectionLabelMap: Record<string, string> = {
-  youtube_tiktok: "YouTube & TikTok",
-};
-
-const formatSectionTitle = (key: string) => {
-  if (sectionLabelMap[key]) return sectionLabelMap[key];
-
-  return key
-    .split("_")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
+  [key: string]: unknown;
 };
 
 const toDisplayText = (value: unknown) => {
@@ -40,32 +21,39 @@ const toDisplayText = (value: unknown) => {
   return String(value);
 };
 
-const InsightCard = ({
-  title,
-  content,
-  colorClass,
-}: {
-  title: string;
-  content: string;
-  colorClass: string;
-}) => (
-  <Card className="border-border/60 shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden">
-    <div className={`${colorClass} h-2`} />
-    <CardHeader className="pb-3">
-      <CardTitle className="text-lg font-serif">{title}</CardTitle>
-    </CardHeader>
-    <CardContent className="space-y-4">
-      <p className="text-sm text-foreground/90 leading-relaxed whitespace-pre-wrap">{content}</p>
-    </CardContent>
-  </Card>
-);
+const toMetaRecord = (value: unknown): Record<string, unknown> | null => {
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    return value as Record<string, unknown>;
+  }
+
+  if (typeof value === "string") {
+    try {
+      const parsed = JSON.parse(value) as unknown;
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        return parsed as Record<string, unknown>;
+      }
+    } catch {
+      return null;
+    }
+  }
+
+  return null;
+};
+
+const getMetaValue = (result: CampaignResponse | null, field: string) => {
+  const metaSection = toMetaRecord(result?.sections?.meta);
+  if (!metaSection) return "";
+
+  return toDisplayText(metaSection[field]).trim();
+};
 
 const CampaignResults = ({ idea, result }: { idea: string; result: CampaignResponse | null }) => {
-  const sectionEntries = Object.entries(result?.sections ?? {}).filter(([, value]) =>
-    Boolean(toDisplayText(value).trim()),
-  );
-
-  const synthesisText = toDisplayText(result?.synthesis).trim();
+  const metaFields = [
+    { key: "insight", label: "Insight" },
+    { key: "instagram_strategy", label: "Instagram Strategy" },
+    { key: "format_recommendation", label: "Format Recommendation" },
+    { key: "targeting_angle", label: "Targeting Angle" },
+  ] as const;
 
   return (
     <div className="space-y-8">
@@ -88,22 +76,37 @@ const CampaignResults = ({ idea, result }: { idea: string; result: CampaignRespo
             </CardContent>
           </Card>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <InsightCard
-              title="Synthesis"
-              content={synthesisText || "No synthesis returned."}
-              colorClass={cardColors[0]}
-            />
+          <Card className="max-w-4xl mx-auto overflow-hidden border border-blue-200/80 bg-gradient-to-b from-blue-50 to-white shadow-lg shadow-blue-100/60">
+            <div className="h-2 bg-gradient-to-r from-blue-700 via-blue-500 to-cyan-400" />
+            <CardHeader className="pb-4 border-b border-blue-100">
+              <div className="flex items-center gap-4">
+                <div className="h-12 w-12 rounded-full bg-blue-600 text-white grid place-items-center text-2xl font-bold font-serif">
+                  f
+                </div>
+                <div>
+                  <CardTitle className="text-xl text-blue-900 font-serif">Meta Campaign</CardTitle>
+                  <p className="text-sm text-blue-700/80">Facebook/Instagram</p>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4 p-6">
+              {metaFields.map(({ key, label }) => {
+                const content = getMetaValue(result, key) || "No data returned for this field.";
 
-            {sectionEntries.map(([key, value], index) => (
-              <InsightCard
-                key={key}
-                title={formatSectionTitle(key)}
-                content={toDisplayText(value)}
-                colorClass={cardColors[(index + 1) % cardColors.length]}
-              />
-            ))}
-          </div>
+                return (
+                  <section
+                    key={key}
+                    className="rounded-xl border border-blue-100 bg-white/90 p-4 shadow-sm"
+                  >
+                    <p className="text-xs font-semibold tracking-wide uppercase text-blue-600">{label}</p>
+                    <p className="mt-2 text-sm leading-relaxed whitespace-pre-wrap text-slate-700">
+                      {content}
+                    </p>
+                  </section>
+                );
+              })}
+            </CardContent>
+          </Card>
         )}
       </div>
     </div>
