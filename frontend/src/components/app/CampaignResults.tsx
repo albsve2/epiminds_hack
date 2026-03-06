@@ -69,13 +69,11 @@ const getSectionValue = (
 const CampaignResults = ({ idea, result }: { idea: string; result: CampaignResponse | null }) => {
   const metaFields = [
     { key: "insight", label: "Insight" },
-    { key: "instagram_strategy", label: "Instagram Strategy" },
     { key: "format_recommendation", label: "Format Recommendation" },
     { key: "targeting_angle", label: "Targeting Angle" },
   ] as const;
 
   const shortVideoFields = [
-    { key: "insight", label: "Short-Form Insight", fallback: [] },
     {
       key: "hook",
       label: "Hook",
