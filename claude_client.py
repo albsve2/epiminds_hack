@@ -5,10 +5,10 @@ from dotenv import load_dotenv
 load_dotenv()
 client = Anthropic()
 
-def call_claude(system, user):
+def call_claude(system, user, max_tokens=1200):
     resp = client.messages.create(
         model="claude-haiku-4-5-20251001",
-        max_tokens=1200,
+        max_tokens=max_tokens,
         system=system,
         messages=[{"role": "user", "content": user}]
     )
