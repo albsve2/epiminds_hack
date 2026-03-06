@@ -96,7 +96,6 @@ const TeddyBearLoader = ({
     };
   });
 
-  const completedCount = agents.filter((agent) => agent.status === "completed").length;
   const runningCount = agents.filter((agent) => agent.status === "running").length;
 
   return (
@@ -117,7 +116,7 @@ const TeddyBearLoader = ({
           <p className="text-xs text-slate-500">
             {trackingUnavailable
               ? "Live tracking unavailable"
-              : `${completedCount}/${agents.length} completed • ${runningCount} running`}
+              : `${runningCount} running`}
           </p>
         </div>
 
